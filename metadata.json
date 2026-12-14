@@ -1,5 +1,8 @@
 {
   "name": "Ganesh Chaturthi Utsav - Live Quiz Championship",
-  "description": "Interactive Ganesh Chaturthi knowledge quiz championship with speed bonuses and a live host leaderboard.",
-  "requestFramePermissions": []
+  "description": "Interactive Ganesh Chaturthi knowledge quiz championship with AI-generated web-fact-checked unique questions, server-verified anti-leak scoring, and a live host leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

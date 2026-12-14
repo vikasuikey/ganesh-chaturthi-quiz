@@ -15,7 +15,7 @@
             theme: {
                 extend: {
                     colors: {
-                        saffron: { 50: '#fff7ed', 100: '#ffedd5', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 800: '#9a3412', 900: '#7c2d12' },
+                        saffron: { 50: '#fff7ed', 100: '#ffedd5', 200: '#fed7aa', 300: '#fdba74', 400: '#fb923c', 500: '#f97316', 600: '#ea580c', 700: '#c2410c', 800: '#9a3412', 900: '#7c2d12' },
                         marigold: { DEFAULT: '#FF9933', dark: '#E68A00', light: '#FFB84D' },
                         temple: { dark: '#3b0f0e', deep: '#250807', card: '#4a1514', border: '#782824' }
                     },
@@ -42,19 +42,19 @@
 
     <!-- HEADER / NAVBAR -->
     <header class="w-full bg-temple-deep/90 border-b border-temple-border/60 backdrop-blur-md sticky top-0 z-50 px-4 py-3 shadow-lg">
-        <div class="max-w-4xl mx-auto flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-marigold to-saffron-500 flex items-center justify-center shadow-md">
-                    <i data-lucide="flame" class="w-6 h-6 text-temple-deep"></i>
+        <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center space-x-2.5 min-w-0">
+                <div class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-gradient-to-tr from-marigold to-saffron-500 flex items-center justify-center shadow-md shrink-0">
+                    <i data-lucide="flame" class="w-5 h-5 md:w-6 md:h-6 text-temple-deep"></i>
                 </div>
-                <div>
-                    <h1 class="font-cinzel font-bold text-lg md:text-xl text-marigold tracking-wide">Ganesh Utsav Quiz</h1>
-                    <p class="text-xs text-saffron-200/70">Championship Portal</p>
+                <div class="min-w-0">
+                    <h1 class="font-cinzel font-bold text-base md:text-xl text-marigold tracking-wide leading-tight truncate">Ganesh Utsav Quiz</h1>
+                    <p class="text-[11px] md:text-xs text-saffron-200/70 truncate">Championship Portal</p>
                 </div>
             </div>
-            <div class="flex items-center space-x-2">
-                <button onclick="openHostAuthModal()" class="flex items-center space-x-1.5 bg-temple-card hover:bg-temple-border border border-temple-border text-marigold px-3.5 py-1.5 rounded-full text-xs md:text-sm font-medium transition shadow-sm">
-                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+            <div class="flex items-center space-x-2 shrink-0">
+                <button type="button" onclick="openHostAuthModal()" class="flex items-center space-x-1.5 bg-temple-card hover:bg-temple-border border border-temple-border text-marigold px-3 py-1.5 md:px-3.5 rounded-full text-xs md:text-sm font-medium transition shadow-sm whitespace-nowrap">
+                    <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
                     <span>Host Portal</span>
                 </button>
             </div>
@@ -65,52 +65,127 @@
     <main class="flex-grow flex items-center justify-center p-4 md:p-6">
         
         <!-- 1. WELCOME / ENROLLMENT SCREEN -->
-        <section id="welcomeScreen" class="w-full max-w-md bg-temple-card/95 border border-temple-border rounded-3xl p-6 md:p-8 glow-card text-center relative overflow-hidden">
+        <section id="welcomeScreen" class="w-full max-w-3xl bg-temple-card/95 border border-temple-border rounded-3xl p-6 md:p-8 glow-card relative overflow-hidden">
             <div class="absolute -top-12 -right-12 w-32 h-32 bg-marigold/10 rounded-full blur-2xl pointer-events-none"></div>
-            
-            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-marigold to-saffron-600 flex items-center justify-center shadow-lg glow-gold">
-                <i data-lucide="award" class="w-10 h-10 text-temple-deep"></i>
-            </div>
-            
-            <h2 class="font-cinzel text-2xl md:text-3xl font-bold text-marigold mb-2">Shri Ganeshay Namah</h2>
-            <p class="text-saffron-100/80 text-sm mb-6 leading-relaxed">
-                Welcome to the divine Ganesh Chaturthi Knowledge Championship. Test your wisdom across 30 unique dynamic questions!
-            </p>
 
-            <form id="enrollmentForm" onsubmit="startParticipantQuiz(event)" class="space-y-4 text-left">
-                <div>
-                    <label class="block text-xs font-semibold uppercase tracking-wider text-saffron-200/70 mb-1.5">Devotee Full Name</label>
-                    <div class="relative">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-marigold">
-                            <i data-lucide="user" class="w-5 h-5"></i>
-                        </span>
-                        <input type="text" id="participantName" required placeholder="Enter your full name" 
-                            class="w-full pl-11 pr-4 py-3 bg-temple-deep/80 border border-temple-border rounded-xl text-saffron-50 placeholder-saffron-200/30 focus:outline-none focus:border-marigold transition text-sm">
+            <div class="grid grid-cols-1 md:grid-cols-[1.25fr_0.85fr] gap-6 md:gap-8 items-center">
+                <!-- Left Column: Enrollment -->
+                <div class="text-center">
+                    <div class="w-16 h-16 md:w-20 md:h-20 mx-auto mb-4 rounded-full bg-gradient-to-br from-marigold to-saffron-600 flex items-center justify-center shadow-lg glow-gold">
+                        <i data-lucide="award" class="w-8 h-8 md:w-10 md:h-10 text-temple-deep"></i>
+                    </div>
+                    
+                    <h2 class="font-cinzel text-2xl md:text-3xl font-bold text-marigold mb-2">Shri Ganeshay Namah</h2>
+                    <p class="text-saffron-100/80 text-sm mb-5 leading-relaxed">
+                        Welcome to the divine Ganesh Chaturthi Knowledge Championship. Register to enter the live lobby and wait for the host to start!
+                    </p>
+
+                    <!-- Live Game / Registration Status Banner -->
+                    <div id="registrationStatusBanner" class="mb-5 rounded-xl px-3.5 py-2.5 text-xs font-medium border flex items-center justify-center gap-2 bg-emerald-950/50 border-emerald-700/70 text-emerald-200">
+                        <span id="registrationStatusDot" class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+                        <span id="registrationStatusText">Lobby Open • Waiting for devotees to register</span>
+                    </div>
+
+                    <form id="enrollmentForm" novalidate onsubmit="startParticipantQuiz(event)" class="space-y-4 text-left">
+                        <div>
+                            <label for="participantName" class="block text-xs font-semibold uppercase tracking-wider text-saffron-200/70 mb-1.5">Devotee Full Name</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-marigold">
+                                    <i data-lucide="user" class="w-5 h-5"></i>
+                                </span>
+                                <input type="text" id="participantName" required maxlength="60" placeholder="Enter your full name" oninput="clearNameValidationError()"
+                                    class="w-full pl-11 pr-4 py-3 bg-temple-deep/80 border border-temple-border rounded-xl text-saffron-50 placeholder-saffron-200/30 focus:outline-none focus:border-marigold transition text-sm disabled:opacity-50 disabled:cursor-not-allowed">
+                            </div>
+                            <p id="nameValidationError" role="alert" class="text-xs text-red-400 mt-1.5 hidden">Please enter your full name to register.</p>
+                        </div>
+
+                        <div id="enrollApiError" role="alert" class="hidden rounded-xl bg-red-950/70 border border-red-700/80 px-3.5 py-2.5 text-xs text-red-200 leading-relaxed"></div>
+
+                        <button type="submit" id="enrollSubmitBtn" class="w-full py-3.5 px-6 bg-gradient-to-r from-marigold to-saffron-600 hover:from-marigold-light hover:to-saffron-500 text-temple-deep font-bold rounded-xl shadow-lg transition transform active:scale-95 flex items-center justify-center space-x-2 font-cinzel tracking-wide text-base disabled:opacity-60 disabled:cursor-not-allowed disabled:transform-none">
+                            <span>Register &amp; Enter Lobby</span>
+                            <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                    
+                    <div class="mt-5 pt-4 border-t border-temple-border/40 text-xs text-saffron-200/60 flex flex-wrap justify-center items-center gap-x-4 gap-y-2">
+                        <span class="flex items-center"><i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1 text-marigold"></i> 30 Unique AI Questions</span>
+                        <span class="flex items-center"><i data-lucide="shield-check" class="w-3.5 h-3.5 mr-1 text-marigold"></i> Web Fact-Checked</span>
+                        <span class="flex items-center"><i data-lucide="zap" class="w-3.5 h-3.5 mr-1 text-marigold"></i> Real-Time Sync</span>
                     </div>
                 </div>
 
-                <button type="submit" id="enrollSubmitBtn" class="w-full py-3.5 px-6 bg-gradient-to-r from-marigold to-saffron-600 hover:from-marigold-light hover:to-saffron-500 text-temple-deep font-bold rounded-xl shadow-lg transition transform active:scale-95 flex items-center justify-center space-x-2 font-cinzel tracking-wide text-base">
-                    <span>Enroll & Start Quiz</span>
-                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
-                </button>
-            </form>
-            
-            <div class="mt-6 pt-4 border-t border-temple-border/40 text-xs text-saffron-200/50 flex justify-center items-center space-x-4">
-                <span class="flex items-center"><i data-lucide="help-circle" class="w-3.5 h-3.5 mr-1 text-marigold"></i> 30 Dynamic Questions</span>
-                <span class="flex items-center"><i data-lucide="zap" class="w-3.5 h-3.5 mr-1 text-marigold"></i> Speed Bonuses</span>
+                <!-- Right Column: Scannable Quiz QR Code -->
+                <aside aria-label="Quiz Share QR Code" class="bg-temple-deep/75 border border-temple-border/90 rounded-2xl p-5 flex flex-col items-center text-center shadow-inner">
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-marigold mb-2">
+                        <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+                        <span>Scan to Join Quiz</span>
+                    </div>
+
+                    <div class="bg-white p-2.5 rounded-2xl shadow-lg border-2 border-marigold/60 mb-3">
+                        <img id="homeQrCode" src="/api/qr" alt="QR code to open https://vikasuikey.github.io/ganesh-chaturthi-quiz/" width="176" height="176" class="w-44 h-44 block rounded-lg">
+                    </div>
+
+                    <a id="homeQuizShareLink" href="https://vikasuikey.github.io/ganesh-chaturthi-quiz/" target="_blank" rel="noopener noreferrer"
+                        class="text-[11px] text-saffron-200/85 hover:text-marigold underline underline-offset-2 break-all mb-3.5 transition">
+                        https://vikasuikey.github.io/ganesh-chaturthi-quiz/
+                    </a>
+
+                    <div class="grid grid-cols-2 gap-2 w-full">
+                        <button type="button" id="copyQuizUrlBtn" onclick="copyShareUrl('copyQuizUrlBtn')"
+                            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 bg-temple-card hover:bg-temple-border border border-temple-border text-saffron-100 rounded-xl text-xs font-medium transition whitespace-nowrap">
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-marigold shrink-0"></i>
+                            <span>Copy Link</span>
+                        </button>
+                        <button type="button" id="enlargeQrBtn" onclick="openQrZoomModal()"
+                            class="inline-flex items-center justify-center gap-1.5 px-2.5 py-2 bg-marigold/15 hover:bg-marigold/25 border border-marigold/50 text-marigold rounded-xl text-xs font-semibold transition whitespace-nowrap">
+                            <i data-lucide="maximize-2" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span>Enlarge QR</span>
+                        </button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- 1B. WAITING LOBBY SCREEN -->
+        <section id="lobbyScreen" class="w-full max-w-lg bg-temple-card/95 border border-temple-border rounded-3xl p-6 md:p-8 glow-card text-center hidden relative overflow-hidden">
+            <div class="absolute -top-12 -left-12 w-32 h-32 bg-marigold/10 rounded-full blur-2xl pointer-events-none"></div>
+
+            <div class="w-20 h-20 mx-auto mb-5 rounded-full bg-gradient-to-br from-marigold to-saffron-600 flex items-center justify-center shadow-lg glow-gold">
+                <i data-lucide="hourglass" class="w-10 h-10 text-temple-deep"></i>
+            </div>
+
+            <p class="text-xs font-semibold uppercase tracking-widest text-marigold/80 mb-1">Registered &amp; Ready</p>
+            <h2 id="lobbyParticipantName" class="font-cinzel text-2xl md:text-3xl font-bold text-saffron-50 mb-2 truncate">Devotee</h2>
+            <p class="text-saffron-100/80 text-sm mb-5 leading-relaxed">
+                Your 30 unique web-fact-checked questions are sealed and ready. The quiz will begin automatically in real time as soon as the host starts the game.
+            </p>
+
+            <div class="inline-flex items-center gap-2.5 bg-temple-deep/90 border border-marigold/50 rounded-full px-4 py-2 text-xs font-semibold text-marigold mb-6">
+                <span class="w-2.5 h-2.5 rounded-full bg-marigold animate-pulse"></span>
+                <span>Waiting for host to start the game...</span>
+            </div>
+
+            <div class="bg-temple-deep/80 border border-temple-border rounded-2xl p-4 text-left">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-saffron-200/70">Devotees in Lobby</span>
+                    <span id="lobbyWaitingCount" class="text-xs font-bold bg-temple-card border border-temple-border text-marigold px-2.5 py-0.5 rounded-full">1 Waiting</span>
+                </div>
+                <div id="lobbyParticipantsList" class="flex flex-wrap gap-2 max-h-40 overflow-y-auto">
+                    <span class="text-xs text-saffron-200/50 italic">Loading lobby roster...</span>
+                </div>
             </div>
         </section>
 
         <!-- 2. QUIZ INTERFACE -->
         <section id="quizScreen" class="w-full max-w-xl bg-temple-card/95 border border-temple-border rounded-3xl p-6 md:p-8 glow-card hidden">
             <!-- HUD Top Bar -->
-            <div class="flex items-center justify-between mb-6 pb-4 border-b border-temple-border/50 text-xs md:text-sm">
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-temple-border/50 text-xs md:text-sm gap-2">
                 <div class="flex items-center space-x-2 bg-temple-deep/60 px-3 py-1.5 rounded-full border border-temple-border">
                     <i data-lucide="hash" class="w-4 h-4 text-marigold"></i>
                     <span id="questionCounter" class="font-bold text-saffron-100">Q 1/30</span>
                 </div>
-                <div class="flex items-center space-x-2 bg-temple-deep/60 px-3.5 py-1.5 rounded-full border border-temple-border">
-                    <i data-lucide="clock" class="w-4 h-4 text-marigold animate-spin"></i>
+                <div id="timerBadge" class="flex items-center space-x-2 bg-temple-deep/60 px-3.5 py-1.5 rounded-full border border-temple-border transition-colors">
+                    <i id="timerIcon" data-lucide="clock" class="w-4 h-4 text-marigold"></i>
                     <span id="timerDisplay" class="font-bold text-marigold">20s</span>
                 </div>
                 <div class="flex items-center space-x-1.5 bg-temple-deep/60 px-3.5 py-1.5 rounded-full border border-temple-border">
@@ -127,7 +202,10 @@
             </div>
 
             <!-- Options Grid -->
-            <div id="optionsContainer" class="space-y-3 mb-6"></div>
+            <div id="optionsContainer" class="space-y-3 mb-4"></div>
+
+            <!-- Server-Verified Answer Feedback -->
+            <div id="answerFeedbackBox" class="hidden rounded-xl px-4 py-3 mb-4 text-xs leading-relaxed border"></div>
 
             <!-- Progress Bar -->
             <div class="w-full bg-temple-deep/80 rounded-full h-2 overflow-hidden border border-temple-border">
@@ -144,7 +222,7 @@
             <h2 class="font-cinzel text-2xl md:text-3xl font-bold text-marigold mb-1">Quiz Completed!</h2>
             <p class="text-xs text-saffron-200/70 mb-6">May Lord Ganesha bestow wisdom and success upon you.</p>
 
-            <div class="bg-temple-deep/80 border border-temple-border rounded-2xl p-5 mb-6 space-y-3 text-left">
+            <div class="bg-temple-deep/80 border border-temple-border rounded-2xl p-5 mb-5 space-y-3 text-left">
                 <div class="flex justify-between items-center text-sm">
                     <span class="text-saffron-200/70">Final Score:</span>
                     <span id="resFinalScore" class="font-bold text-marigold text-lg">0 Points</span>
@@ -163,7 +241,12 @@
                 </div>
             </div>
 
-            <button onclick="location.reload()" class="w-full py-3.5 bg-gradient-to-r from-marigold to-saffron-600 hover:from-marigold-light hover:to-saffron-500 text-temple-deep font-bold rounded-xl shadow-lg transition font-cinzel tracking-wide">
+            <div id="verifiedSourcesBox" class="hidden bg-temple-deep/60 border border-temple-border/70 rounded-2xl p-4 mb-5 text-left">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-marigold mb-2">Web Fact-Check References</p>
+                <ul id="verifiedSourcesList" class="space-y-1 text-xs text-saffron-200/80"></ul>
+            </div>
+
+            <button type="button" onclick="returnToHome()" class="w-full py-3.5 bg-gradient-to-r from-marigold to-saffron-600 hover:from-marigold-light hover:to-saffron-500 text-temple-deep font-bold rounded-xl shadow-lg transition font-cinzel tracking-wide">
                 Play Again / Return Home
             </button>
         </section>
@@ -171,21 +254,24 @@
     </main>
 
     <!-- HOST AUTH PIN MODAL -->
-    <div id="hostAuthModal" class="fixed inset-0 bg-temple-deep/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+    <div id="hostAuthModal" role="dialog" aria-modal="true" aria-labelledby="hostAuthTitle" class="fixed inset-0 bg-temple-deep/90 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-temple-card border border-temple-border rounded-3xl p-6 md:p-8 max-w-sm w-full shadow-2xl relative text-center">
-            <button onclick="closeHostAuthModal()" class="absolute top-4 right-4 text-saffron-200/60 hover:text-marigold">
+            <button type="button" aria-label="Close Host Auth Modal" onclick="closeHostAuthModal()" class="absolute top-4 right-4 text-saffron-200/60 hover:text-marigold">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
             <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-temple-deep border border-temple-border flex items-center justify-center text-marigold">
                 <i data-lucide="lock" class="w-7 h-7"></i>
             </div>
-            <h3 class="font-cinzel text-xl font-bold text-marigold mb-1">Host Portal Access</h3>
-            <p class="text-xs text-saffron-200/70 mb-5">Enter security PIN (Default: 787898)</p>
+            <h3 id="hostAuthTitle" class="font-cinzel text-xl font-bold text-marigold mb-1">Host Portal Access</h3>
+            <p id="hostAuthSubtitle" class="text-xs text-saffron-200/70 mb-5">Enter your Host Security PIN</p>
             
-            <form onsubmit="verifyHostPin(event)" class="space-y-4">
-                <input type="password" id="hostPinInput" required placeholder="Enter PIN" 
-                    class="w-full text-center tracking-widest text-lg py-3 bg-temple-deep border border-temple-border rounded-xl text-saffron-50 focus:outline-none focus:border-marigold">
-                <button type="submit" class="w-full py-3 bg-marigold hover:bg-marigold-light text-temple-deep font-bold rounded-xl shadow transition font-cinzel">
+            <form novalidate onsubmit="submitHostAuth(event)" class="space-y-4">
+                <div>
+                    <input type="password" id="hostPinInput" aria-label="Host Security PIN" required minlength="4" maxlength="32" placeholder="Enter PIN" oninput="clearHostPinError()"
+                        class="w-full text-center tracking-widest text-lg py-3 bg-temple-deep border border-temple-border rounded-xl text-saffron-50 focus:outline-none focus:border-marigold">
+                    <p id="hostPinError" role="alert" class="text-xs text-red-400 mt-2 hidden">Incorrect Security PIN.</p>
+                </div>
+                <button type="submit" id="hostAuthSubmitBtn" class="w-full py-3 bg-marigold hover:bg-marigold-light text-temple-deep font-bold rounded-xl shadow transition font-cinzel">
                     Unlock Leaderboard
                 </button>
             </form>
@@ -193,28 +279,28 @@
     </div>
 
     <!-- HOST LEADERBOARD MODAL -->
-    <div id="hostLeaderboardModal" class="fixed inset-0 bg-temple-deep/95 backdrop-blur-md z-[60] flex flex-col hidden overflow-hidden">
+    <div id="hostLeaderboardModal" role="dialog" aria-modal="true" aria-labelledby="hostLeaderboardTitle" class="fixed inset-0 bg-temple-deep/95 backdrop-blur-md z-[60] flex flex-col hidden overflow-hidden">
         <!-- Host Top Bar -->
-        <div class="bg-temple-deep border-b border-temple-border px-4 py-3 flex items-center justify-between shrink-0">
+        <div class="bg-temple-deep border-b border-temple-border px-4 py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
             <div class="flex items-center space-x-3">
-                <div class="w-9 h-9 rounded-full bg-marigold flex items-center justify-center text-temple-deep">
+                <div class="w-9 h-9 rounded-full bg-marigold flex items-center justify-center text-temple-deep shrink-0">
                     <i data-lucide="shield" class="w-5 h-5"></i>
                 </div>
                 <div>
-                    <h2 class="font-cinzel font-bold text-marigold text-base">Host Championship Leaderboard</h2>
+                    <h2 id="hostLeaderboardTitle" class="font-cinzel font-bold text-marigold text-sm sm:text-base">Host Championship Leaderboard</h2>
                     <p class="text-xs text-saffron-200/70">Live Individual Standings & Analytics</p>
                 </div>
             </div>
             <div class="flex items-center space-x-2">
-                <button onclick="syncHostDataNow()" class="flex items-center space-x-1 px-3 py-1.5 bg-temple-card hover:bg-temple-border border border-temple-border text-marigold rounded-lg text-xs font-medium transition">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <button type="button" id="hostSyncBtn" onclick="syncHostDataNow()" class="flex items-center space-x-1 px-3 py-1.5 bg-temple-card hover:bg-temple-border border border-temple-border text-marigold rounded-lg text-xs font-medium transition">
+                    <i id="hostSyncIcon" data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                     <span>Sync Now</span>
                 </button>
-                <button onclick="promptHostReset()" class="flex items-center space-x-1 px-3 py-1.5 bg-red-950/40 hover:bg-red-900/60 border border-red-800 text-red-300 rounded-lg text-xs font-medium transition">
+                <button type="button" onclick="promptHostReset()" class="flex items-center space-x-1 px-3 py-1.5 bg-red-950/40 hover:bg-red-900/60 border border-red-800 text-red-300 rounded-lg text-xs font-medium transition">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     <span>Clear Board</span>
                 </button>
-                <button onclick="closeHostLeaderboardModal()" class="p-2 text-saffron-200/70 hover:text-marigold">
+                <button type="button" aria-label="Close Leaderboard" onclick="closeHostLeaderboardModal()" class="p-2 text-saffron-200/70 hover:text-marigold">
                     <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
             </div>
@@ -222,6 +308,115 @@
 
         <!-- Host Content Area -->
         <div class="flex-grow overflow-y-auto p-4 md:p-6 max-w-5xl mx-auto w-full space-y-6">
+            <!-- Game Control Bar -->
+            <div id="hostGameControlBar" class="bg-temple-card/95 border border-temple-border rounded-2xl p-4 md:p-5 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="hostGameStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/80">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                Lobby — Registration Open
+                            </span>
+                            <span id="hostRoundBadge" class="text-xs font-semibold text-saffron-200/70 bg-temple-deep px-2.5 py-1 rounded-full border border-temple-border">Round 1</span>
+                            <span id="hostRoundTimerBadge" class="hidden inline-flex items-center gap-1 text-xs font-bold text-marigold bg-temple-deep px-2.5 py-1 rounded-full border border-marigold/40">00:00</span>
+                        </div>
+                        <p id="hostGameStatusHint" class="text-xs text-saffron-200/75">
+                            Waiting for devotees to register. Start the game once all participants are in the lobby.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                        <button type="button" id="hostStartGameBtn" onclick="startGameByHost()" disabled
+                            class="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-gradient-to-r from-marigold to-saffron-600 hover:from-marigold-light hover:to-saffron-500 text-temple-deep font-bold rounded-xl text-xs md:text-sm font-cinzel shadow transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i data-lucide="play" class="w-4 h-4"></i>
+                            <span id="hostStartGameLabel">Start Game</span>
+                        </button>
+                        <button type="button" id="hostStopGameBtn" onclick="promptStopGame()" disabled
+                            class="flex items-center justify-center gap-1.5 px-4 py-2.5 bg-red-950/70 hover:bg-red-900 border border-red-700 text-red-200 font-bold rounded-xl text-xs md:text-sm transition disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i data-lucide="square" class="w-4 h-4"></i>
+                            <span id="hostStopGameLabel">Stop Game</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Summary KPI Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-4 pt-4 border-t border-temple-border/50">
+                    <div class="bg-temple-deep/70 border border-temple-border/70 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-[11px] text-saffron-200/70">In Lobby</span>
+                        <span id="hostStatWaiting" class="font-cinzel font-bold text-base text-marigold">0</span>
+                    </div>
+                    <div class="bg-temple-deep/70 border border-temple-border/70 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-[11px] text-saffron-200/70">Playing Live</span>
+                        <span id="hostStatPlaying" class="font-cinzel font-bold text-base text-emerald-300">0</span>
+                    </div>
+                    <div class="bg-temple-deep/70 border border-temple-border/70 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-[11px] text-saffron-200/70">Finished</span>
+                        <span id="hostStatCompleted" class="font-cinzel font-bold text-base text-saffron-100">0</span>
+                    </div>
+                    <div class="bg-temple-deep/70 border border-temple-border/70 rounded-xl px-3 py-2 flex items-center justify-between">
+                        <span class="text-[11px] text-saffron-200/70">Total Devotees</span>
+                        <span id="hostStatTotal" class="font-cinzel font-bold text-base text-saffron-50">0</span>
+                    </div>
+                </div>
+
+                <div id="hostControlError" role="alert" class="hidden mt-3 rounded-xl bg-red-950/70 border border-red-700/80 px-3.5 py-2 text-xs text-red-200"></div>
+            </div>
+
+            <!-- Live Score Monitor Panel -->
+            <div id="hostLiveScorePanel" class="bg-temple-card/90 border border-marigold/40 rounded-2xl p-4 md:p-5 shadow-lg space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-cinzel text-sm md:text-base font-bold text-marigold flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Live Score Monitor
+                    </h4>
+                    <span class="text-[11px] font-semibold bg-temple-deep px-2.5 py-1 rounded-full border border-temple-border text-saffron-200/80">Real-Time Points &amp; Answers</span>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="bg-temple-deep/85 border border-marigold/35 rounded-xl p-3">
+                        <p class="text-[11px] uppercase tracking-wider text-saffron-200/65 mb-1">Top Live Score</p>
+                        <p id="hostLiveTopScore" class="font-cinzel font-bold text-xl text-marigold leading-tight">0 Pts</p>
+                        <p id="hostLiveLeaderName" class="text-[11px] text-saffron-200/70 truncate mt-0.5">No scores yet</p>
+                    </div>
+                    <div class="bg-temple-deep/85 border border-temple-border rounded-xl p-3">
+                        <p class="text-[11px] uppercase tracking-wider text-saffron-200/65 mb-1">Average Score</p>
+                        <p id="hostLiveAvgScore" class="font-cinzel font-bold text-xl text-saffron-50 leading-tight">0 Pts</p>
+                        <p class="text-[11px] text-saffron-200/60 mt-0.5">Across ranked players</p>
+                    </div>
+                    <div class="bg-temple-deep/85 border border-temple-border rounded-xl p-3">
+                        <p class="text-[11px] uppercase tracking-wider text-saffron-200/65 mb-1">Overall Accuracy</p>
+                        <p id="hostLiveAvgAccuracy" class="font-cinzel font-bold text-xl text-emerald-300 leading-tight">0%</p>
+                        <p class="text-[11px] text-saffron-200/60 mt-0.5">Live answer rate</p>
+                    </div>
+                    <div class="bg-temple-deep/85 border border-temple-border rounded-xl p-3">
+                        <p class="text-[11px] uppercase tracking-wider text-saffron-200/65 mb-1">Correct Answers</p>
+                        <p id="hostLiveCorrectRatio" class="font-cinzel font-bold text-xl text-saffron-100 leading-tight">0 / 0</p>
+                        <p class="text-[11px] text-saffron-200/60 mt-0.5">Scored this session</p>
+                    </div>
+                </div>
+
+                <div class="bg-temple-deep/70 border border-temple-border/70 rounded-xl p-3">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-saffron-200/70">Live Score Feed</span>
+                        <span id="hostLiveScoreFeedCount" class="text-[11px] text-saffron-200/60">Waiting for answers</span>
+                    </div>
+                    <div id="hostLiveScoreFeed" class="flex flex-col gap-1.5 max-h-40 overflow-y-auto">
+                        <p class="text-xs text-saffron-200/50 italic py-1">Live point updates will stream here as devotees answer questions...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waiting in Lobby Live Roster (Visible when devotees are waiting) -->
+            <div id="hostWaitingRosterPanel" class="hidden bg-temple-card/85 border border-marigold/40 rounded-2xl p-4">
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-cinzel text-sm font-bold text-marigold flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-marigold animate-pulse"></span>
+                        Registered in Waiting Lobby
+                    </h4>
+                    <span id="waitingCountBadge" class="text-xs bg-temple-deep px-2.5 py-0.5 rounded-full border border-marigold/40 text-marigold font-semibold">0 Waiting</span>
+                </div>
+                <div id="hostWaitingRosterList" class="flex flex-wrap gap-2.5"></div>
+            </div>
+
             <!-- Podium Top 3 -->
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="hostPodiumContainer"></div>
 
@@ -242,16 +437,17 @@
             <!-- Full Leaderboard Table Section -->
             <div class="bg-temple-card/90 border border-temple-border rounded-2xl p-4 md:p-6 shadow-xl">
                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-3">
-                    <div class="flex items-center space-x-2">
-                        <button onclick="setHostFilter('all')" id="tabFilterAll" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-marigold text-temple-deep transition">All (0)</button>
-                        <button onclick="setHostFilter('active')" id="tabFilterActive" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-temple-deep border border-temple-border text-saffron-200 hover:text-marigold transition">🟢 Live (0)</button>
-                        <button onclick="setHostFilter('completed')" id="tabFilterCompleted" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-temple-deep border border-temple-border text-saffron-200 hover:text-marigold transition">🏁 Finished (0)</button>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="setHostFilter('all')" id="tabFilterAll" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-marigold text-temple-deep transition">All (0)</button>
+                        <button type="button" onclick="setHostFilter('waiting')" id="tabFilterWaiting" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-temple-deep border border-temple-border text-saffron-200 hover:text-marigold transition">⏳ Lobby (0)</button>
+                        <button type="button" onclick="setHostFilter('active')" id="tabFilterActive" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-temple-deep border border-temple-border text-saffron-200 hover:text-marigold transition">🟢 Live (0)</button>
+                        <button type="button" onclick="setHostFilter('completed')" id="tabFilterCompleted" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-temple-deep border border-temple-border text-saffron-200 hover:text-marigold transition">🏁 Finished (0)</button>
                     </div>
                     <div class="relative w-full sm:w-64">
                         <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-saffron-200/40">
                             <i data-lucide="search" class="w-4 h-4"></i>
                         </span>
-                        <input type="text" id="hostSearchInput" oninput="renderHostLeaderboard()" placeholder="Search devotee name..." 
+                        <input type="text" id="hostSearchInput" aria-label="Search devotee name" oninput="onHostSearchInput()" placeholder="Search devotee name..." 
                             class="w-full pl-9 pr-3 py-1.5 bg-temple-deep border border-temple-border rounded-xl text-xs text-saffron-50 placeholder-saffron-200/30 focus:outline-none focus:border-marigold">
                     </div>
                 </div>
@@ -264,14 +460,15 @@
                                 <th class="py-3 px-3">Devotee Name</th>
                                 <th class="py-3 px-3">Status</th>
                                 <th class="py-3 px-3">Progress</th>
-                                <th class="py-3 px-3 text-right">Score</th>
+                                <th class="py-3 px-3 text-right">Live Score</th>
                                 <th class="py-3 px-3 text-right">Accuracy</th>
+                                <th class="py-3 px-3 text-right">Time</th>
                                 <th class="py-3 px-3 text-right">Actions</th>
                             </tr>
                         </thead>
                         <tbody id="hostLeaderboardTableBody" class="divide-y divide-temple-border/50 text-sm">
                             <tr>
-                                <td colspan="7" class="text-center py-8 text-saffron-200/50 italic">No participant records found.</td>
+                                <td colspan="8" class="text-center py-8 text-saffron-200/50 italic">No participant records found.</td>
                             </tr>
                         </tbody>
                     </table>
@@ -281,17 +478,89 @@
     </div>
 
     <!-- RESET CONFIRMATION MODAL -->
-    <div id="resetConfirmModal" class="fixed inset-0 bg-temple-deep/90 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+    <div id="resetConfirmModal" role="dialog" aria-modal="true" aria-labelledby="resetConfirmTitle" class="fixed inset-0 bg-temple-deep/90 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
         <div class="bg-temple-card border border-temple-border rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center">
             <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-950/60 border border-red-800 flex items-center justify-center text-red-400">
                 <i data-lucide="alert-triangle" class="w-7 h-7"></i>
             </div>
-            <h3 class="font-cinzel text-xl font-bold text-marigold mb-2">Clear Leaderboard?</h3>
+            <h3 id="resetConfirmTitle" class="font-cinzel text-xl font-bold text-marigold mb-2">Clear Leaderboard?</h3>
             <p class="text-xs text-saffron-200/70 mb-6">This will permanently delete all participant records and reset the championship board.</p>
             
             <div class="flex space-x-3">
-                <button onclick="closeResetModal()" class="flex-1 py-2.5 bg-temple-deep border border-temple-border text-saffron-200 font-medium rounded-xl text-sm transition">Cancel</button>
-                <button onclick="confirmResetLeaderboard()" class="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-sm transition shadow">Yes, Clear All</button>
+                <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 bg-temple-deep border border-temple-border text-saffron-200 font-medium rounded-xl text-sm transition">Cancel</button>
+                <button type="button" onclick="confirmResetLeaderboard()" class="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-sm transition shadow">Yes, Clear All</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- END SESSION CONFIRMATION MODAL -->
+    <div id="endSessionConfirmModal" role="dialog" aria-modal="true" aria-labelledby="endSessionConfirmTitle" class="fixed inset-0 bg-temple-deep/90 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-temple-card border border-temple-border rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-950/60 border border-red-800 flex items-center justify-center text-red-400">
+                <i data-lucide="user-x" class="w-7 h-7"></i>
+            </div>
+            <h3 id="endSessionConfirmTitle" class="font-cinzel text-xl font-bold text-marigold mb-2">End Participant Session?</h3>
+            <p id="endSessionConfirmMessage" class="text-xs text-saffron-200/70 mb-6">Are you sure you want to end this participant's active session?</p>
+            
+            <div class="flex space-x-3">
+                <button type="button" onclick="closeEndSessionModal()" class="flex-1 py-2.5 bg-temple-deep border border-temple-border text-saffron-200 font-medium rounded-xl text-sm transition">Cancel</button>
+                <button type="button" id="confirmEndSessionBtn" onclick="confirmEndSession()" class="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-sm transition shadow">End Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STOP GAME CONFIRMATION MODAL -->
+    <div id="stopGameConfirmModal" role="dialog" aria-modal="true" aria-labelledby="stopGameConfirmTitle" class="fixed inset-0 bg-temple-deep/90 backdrop-blur-md z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-temple-card border border-temple-border rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-950/60 border border-red-800 flex items-center justify-center text-red-400">
+                <i data-lucide="octagon-alert" class="w-7 h-7"></i>
+            </div>
+            <h3 id="stopGameConfirmTitle" class="font-cinzel text-xl font-bold text-marigold mb-2">Stop Live Game?</h3>
+            <p id="stopGameConfirmMessage" class="text-xs text-saffron-200/70 mb-6">Stopping the game now will end all active player sessions and reopen lobby registration for the next round.</p>
+            
+            <div class="flex space-x-3">
+                <button type="button" onclick="closeStopGameModal()" class="flex-1 py-2.5 bg-temple-deep border border-temple-border text-saffron-200 font-medium rounded-xl text-sm transition">Cancel</button>
+                <button type="button" onclick="confirmStopGame()" class="flex-1 py-2.5 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-sm transition shadow">Stop Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SESSION ENDED NOTICE MODAL -->
+    <div id="sessionEndedModal" role="dialog" aria-modal="true" aria-labelledby="sessionEndedTitle" class="fixed inset-0 bg-temple-deep/90 backdrop-blur-md z-[110] flex items-center justify-center p-4 hidden">
+        <div class="bg-temple-card border border-temple-border rounded-3xl p-6 max-w-sm w-full shadow-2xl text-center">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-amber-950/60 border border-amber-700 flex items-center justify-center text-marigold">
+                <i data-lucide="info" class="w-7 h-7"></i>
+            </div>
+            <h3 id="sessionEndedTitle" class="font-cinzel text-xl font-bold text-marigold mb-2">Session Ended</h3>
+            <p id="sessionEndedMessage" class="text-xs text-saffron-200/70 mb-6">Your quiz session has been ended by the host.</p>
+            <button type="button" onclick="dismissSessionEndedModal()" class="w-full py-2.5 bg-marigold hover:bg-marigold-light text-temple-deep font-bold rounded-xl text-sm transition font-cinzel">
+                Return Home
+            </button>
+        </div>
+    </div>
+
+    <!-- QR ZOOM MODAL -->
+    <div id="qrZoomModal" role="dialog" aria-modal="true" aria-labelledby="qrZoomTitle" class="fixed inset-0 bg-temple-deep/92 backdrop-blur-md z-[110] flex items-center justify-center p-4 hidden">
+        <div class="bg-temple-card border border-temple-border rounded-3xl p-6 md:p-8 max-w-md w-full shadow-2xl relative text-center">
+            <button type="button" aria-label="Close QR Code Modal" onclick="closeQrZoomModal()" class="absolute top-4 right-4 text-saffron-200/70 hover:text-marigold p-1">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <p class="text-[11px] font-semibold uppercase tracking-widest text-marigold mb-1">Ganesh Chaturthi Quiz</p>
+            <h3 id="qrZoomTitle" class="font-cinzel text-xl font-bold text-saffron-50 mb-4">Scan QR Code to Join</h3>
+            <div class="bg-white p-4 rounded-2xl shadow-xl border-2 border-marigold/70 inline-block mb-4">
+                <img src="/api/qr" alt="Enlarged QR code to open https://vikasuikey.github.io/ganesh-chaturthi-quiz/" width="256" height="256" class="w-60 h-60 sm:w-64 sm:h-64 block rounded-lg">
+            </div>
+            <p class="text-xs text-saffron-200/85 break-all mb-5 font-medium">https://vikasuikey.github.io/ganesh-chaturthi-quiz/</p>
+            <div class="flex gap-3">
+                <button type="button" id="modalCopyQuizUrlBtn" onclick="copyShareUrl('modalCopyQuizUrlBtn')"
+                    class="flex-1 py-2.5 px-4 bg-temple-deep hover:bg-temple-border border border-temple-border text-saffron-100 font-medium rounded-xl text-sm transition inline-flex items-center justify-center gap-1.5">
+                    <i data-lucide="copy" class="w-4 h-4 text-marigold"></i>
+                    <span>Copy Link</span>
+                </button>
+                <button type="button" onclick="closeQrZoomModal()"
+                    class="flex-1 py-2.5 px-4 bg-marigold hover:bg-marigold-light text-temple-deep font-bold rounded-xl text-sm transition font-cinzel">
+                    Done
+                </button>
             </div>
         </div>
     </div>
@@ -301,391 +570,980 @@
         <p>Ganesh Chaturthi Utsav Championship • Celebrating Divine Wisdom & Devotion</p>
     </footer>
 
-    <!-- JAVASCRIPT LOGIC -->
+    <!-- SHARED QUIZ LOGIC & APP SCRIPT -->
+    <script src="/quiz-logic.js"></script>
     <script>
-        const MASTER_QUESTION_POOL = [
-            { q: "Which sacred deity is revered as 'Vighnaharta', the remover of all obstacles?", options: ["Lord Shiva", "Lord Ganesha", "Lord Vishnu", "Lord Hanuman"], correct: 1 },
-            { q: "What is the primary vehicle (Vahana) associated with Lord Ganesha?", options: ["A Majestic Lion", "A Swift Mouse (Mooshika)", "A Royal Peacock", "A Divine Swan"], correct: 1 },
-            { q: "During which Hindu lunar month does the grand festival of Ganesh Chaturthi begin?", options: ["Kartik", "Bhadrapada", "Shravana", "Phalguna"], correct: 1 },
-            { q: "According to Hindu mythology, whose son is Lord Ganesha considered to be?", options: ["Lord Brahma & Saraswati", "Lord Vishnu & Lakshmi", "Lord Shiva & Goddess Parvati", "Lord Indra & Shachi"], correct: 2 },
-            { q: "What is Lord Ganesha's favorite sweet delicacy, often placed in his trunk's hand?", options: ["Laddoo (Modak)", "Kaju Katli", "Jalebi", "Gulab Jamun"], correct: 0 },
-            { q: "What does the large elephant head of Lord Ganesha primarily symbolize?", options: ["Supreme Wisdom and Intellect", "Physical Strength", "Speed and Agility", "Royal Sovereignty"], correct: 0 },
-            { q: "What is the name of Lord Ganesha's brother in Puranic lore?", options: ["Lord Hanuman", "Lord Kartikeya (Murugan)", "Lord Krishna", "Lord Rama"], correct: 1 },
-            { q: "According to legend, whose curse caused Lord Ganesha's belly to grow large after eating too many sweets?", options: ["Chandra (Moon)", "Narada Muni", "Sage Agastya", "Lord Kubera"], correct: 0 },
-            { q: "What does the broken tusk (Ekadanta) of Lord Ganesha signify?", options: ["Sacrifice for writing the Mahabharata", "Defeat in a battle", "A childhood accident", "A symbol of war"], correct: 0 },
-            { q: "Which epic was scribed by Lord Ganesha as dictated by Sage Vyasa?", options: ["Ramayana", "Mahabharata", "Bhagavad Gita", "Rigveda"], correct: 1 },
-            { q: "What is the significance of Lord Ganesha's large ears?", options: ["To hear all prayers and listen more than speak", "To catch the wind", "Purely ornamental", "To hear distant music"], correct: 0 },
-            { q: "What does the goad (Ankusha) held in Ganesha's hand represent?", options: ["Driving devotees toward righteousness", "Weapon for combat", "A gardener's tool", "A royal scepter"], correct: 0 },
-            { q: "Which sacred grass is traditionally offered in bundles during Ganesh worship (Durva grass)?", options: ["Kusha grass", "Durva grass", "Bermuda grass", "Lemongrass"], correct: 1 },
-            { q: "What is the name of the ritual immersion of Ganesha idols at the end of the festival?", options: ["Visarjan", "Pranapratishtha", "Aarti", "Abhisheka"], correct: 0 },
-            { q: "Which form of Ganesha is depicted with 32 different divine attributes?", options: ["Dvashadash Ganesha", "Dhyana Ganesha", "Dvathrimsha Ganesha (32 forms)", "Ashta Vinayaka"], correct: 2 },
-            { q: "What is the meaning of the Sanskrit mantra 'Om Gam Ganapataye Namah'?", options: ["Salutations to the remover of obstacles", "Hail to the god of wealth", "Praise to the divine elephant", "Victory to wisdom"], correct: 0 },
-            { q: "How many principal sacred shrines make up the famous 'Ashta Vinayaka' pilgrimage in Maharashtra?", options: ["5", "8", "12", "108"], correct: 1 },
-            { q: "What does the noose (Pasha) in Ganesha's hand symbolize?", options: ["Capturing and pulling devotees toward spiritual truth", "Binding enemies", "Holding royal flags", "Measuring time"], correct: 0 },
-            { q: "Which sweet is specially prepared in sets of 21 during Ganesh Chaturthi?", options: ["Modak", "Barfi", "Peda", "Halwa"], correct: 0 },
-            { q: "What does Ganesha's small mouse (Mooshika) represent when conquered?", options: ["Taming of ego and wandering desires", "Speed in travel", "Overcoming fear of rodents", "Agricultural prosperity"], correct: 0 },
-            { q: "What color cloth or silk is traditionally considered most auspicious for offering to Lord Ganesha?", options: ["Bright Yellow or Red", "Plain White", "Dark Black", "Cool Blue"], correct: 0 },
-            { q: "Which ancient scripture contains the famous 'Ganesha Upanishad'?", options: ["Atharva Veda", "Rig Veda", "Yajur Veda", "Sam Veda"], correct: 0 },
-            { q: "In which posture is Lord Ganesha frequently seated in traditional iconography?", options: ["Lalitasana (Royal Ease / One leg folded)", "Padmasana (Lotus)", "Standing upright", "Reclining"], correct: 0 },
-            { q: "What does the modak held in Ganesha's hand signify?", options: ["The sweet reward of spiritual seeking and inner bliss", "A daily meal", "Offering to guests", "Agricultural harvest"], correct: 0 },
-            { q: "Which celestial body is traditionally avoided for viewing on the night of Chaturthi due to legend?", options: ["Chandra (Moon)", "Surya (Sun)", "Mangala (Mars)", "Shani (Saturn)"], correct: 0 },
-            { q: "What is the ritual of invoking life into the clay idol at the start of festival called?", options: ["Prana Pratishtha", "Visarjan", "Aarti Sangrah", "Shodashopachara"], correct: 0 },
-            { q: "Which deity is traditionally worshipped first alongside Ganesha in all Hindu rituals?", options: ["Lord Ganesha himself as Prathama Pujeya", "Lord Vishnu", "Goddess Lakshmi", "Lord Brahma"], correct: 0 },
-            { q: "What does Ganesha's raised palm (Abhaya Mudra) signify?", options: ["Blessing of fearlessness and divine protection", "A gesture of stopping", "A greeting", "Counting numbers"], correct: 0 },
-            { q: "What is the symbolic meaning of Ganesha's trunk curving to his left?", options: ["Ida Nadi / Success, happiness, and worldly prosperity", "Pingala Nadi / Ascetic detachment", "Sushumna / Ultimate liberation", "Neutral balance"], correct: 0 },
-            { q: "What is the ultimate spiritual message celebrated during Ganesh Chaturthi?", options: ["Realization of the Supreme Divine within oneself", "Gathering for community feasts", "Musical concerts", "Seasonal change"], correct: 0 },
-            { q: "Which of these names means 'Lord of the Ganas'?", options: ["Ganapati", "Gajanana", "Vinayaka", "Lambodara"], correct: 0 },
-            { q: "What does the name 'Lambodara' signify regarding Lord Ganesha?", options: ["One who has a large belly containing the entire universe", "One with an elephant face", "One who removes obstacles", "One who rides a mouse"], correct: 0 },
-            { q: "In which direction is it considered most auspicious to place a Ganesha idol facing in a home?", options: ["North or East", "South only", "West only", "Any direction is equal"], correct: 0 },
-            { q: "What is the significance of applying Sindoor and Kumkum to Lord Ganesha?", options: ["Symbol of auspiciousness, devotion, and victory", "To decorate the clay", "Only for fragrance", "Represents fire element"], correct: 0 },
-            { q: "Which festival concludes the ten-day celebrations of Ganesh Chaturthi?", options: ["Anant Chaturdashi", "Diwali", "Holi", "Makar Sankranti"], correct: 0 }
-        ];
+        const {
+            QUIZ_LENGTH,
+            QUESTION_TIME_LIMIT,
+            escapeHtml,
+            getParticipantProgress
+        } = window.QuizLogic;
 
+        let sessionToken = null;
         let currentParticipantId = null;
-        let participantName = '';
+        let currentParticipantName = '';
+        let participantPhase = 'welcome'; // 'welcome' | 'lobby' | 'playing' | 'results'
+        let currentQuestion = null;
         let currentQuestionIndex = 0;
+        let totalQuestions = QUIZ_LENGTH;
         let score = 0;
-        let correctCount = 0;
-        let startTime = 0;
+        let timeLeft = QUESTION_TIME_LIMIT;
+        let verifiedSources = [];
         let questionTimer = null;
-        let heartbeatInterval = null;
-        let hostRefreshInterval = null;
-        let timeLeft = 20;
-        let shuffledQuestions = [];
+        let nextQuestionTimeout = null;
+        let presencePingInterval = null;
+        let isAnswerLocked = false;
+        let isRegistering = false;
+
+        let latestLobbyState = {
+            gameStatus: 'lobby',
+            roundNumber: 1,
+            registrationOpen: true,
+            waitingCount: 0,
+            playingCount: 0,
+            completedCount: 0,
+            waitingParticipants: []
+        };
+
+        let hostToken = null;
+        let hostAuthMode = 'login';
         let hostFilter = 'all';
+        let hostCurrentGameStatus = 'lobby';
+        let pendingEndSessionId = null;
+        let lastLeaderboardRows = [];
 
-        const BC_CHANNEL_NAME = 'ganesh_quiz_channel_v6';
-        const bc = window.BroadcastChannel ? new BroadcastChannel(BC_CHANNEL_NAME) : null;
-        const STORAGE_KEY_PARTICIPANTS = 'ganesh_quiz_participants_v6';
-        const STORAGE_KEY_RESET_TS = 'ganesh_quiz_reset_timestamp_v6';
-        const STORAGE_KEY_KICKED = 'ganesh_quiz_kicked_v6';
+        // Real-time WebSocket state
+        let realtimeSocket = null;
+        let wsReconnectTimer = null;
+        let wsReconnectDelay = 1000;
 
-        if (bc) {
-            bc.onmessage = (event) => {
-                if (event.data && event.data.type === 'SYNC_PARTICIPANT') {
-                    upsertParticipantInStorage(event.data.record);
-                    if (!document.getElementById('hostLeaderboardModal').classList.contains('hidden')) {
-                        renderHostLeaderboard();
-                    }
-                } else if (event.data && event.data.type === 'RESET_BOARD') {
-                    localStorage.setItem(STORAGE_KEY_RESET_TS, event.data.timestamp);
-                    localStorage.removeItem(STORAGE_KEY_PARTICIPANTS);
-                    if (!document.getElementById('hostLeaderboardModal').classList.contains('hidden')) {
-                        renderHostLeaderboard();
-                    }
-                } else if (event.data && event.data.type === 'KICK_PARTICIPANT') {
-                    if (currentParticipantId === event.data.id) {
-                        alert("Your session has been ended by the host.");
-                        location.reload();
-                    }
-                }
-            };
+        function isHostLeaderboardOpen() {
+            return !document.getElementById('hostLeaderboardModal').classList.contains('hidden');
         }
 
-        window.addEventListener('storage', (e) => {
-            if (e.key === STORAGE_KEY_PARTICIPANTS || e.key === STORAGE_KEY_RESET_TS || e.key === STORAGE_KEY_KICKED) {
-                if (e.key === STORAGE_KEY_KICKED) {
-                    try {
-                        let data = JSON.parse(e.newValue);
-                        if (data && data.id === currentParticipantId) {
-                            alert("Your session has been ended by the host.");
-                            location.reload();
-                        }
-                    } catch(err) {}
+        function wsSend(payload) {
+            if (realtimeSocket && realtimeSocket.readyState === WebSocket.OPEN) {
+                try {
+                    realtimeSocket.send(JSON.stringify(payload));
+                    return true;
+                } catch (_) {
+                    return false;
                 }
-                if (!document.getElementById('hostLeaderboardModal').classList.contains('hidden')) {
-                    renderHostLeaderboard();
+            }
+            return false;
+        }
+
+        function connectRealtimeSocket() {
+            if (realtimeSocket && (realtimeSocket.readyState === WebSocket.OPEN || realtimeSocket.readyState === WebSocket.CONNECTING)) {
+                return;
+            }
+            clearTimeout(wsReconnectTimer);
+
+            const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+            const wsUrl = `${protocol}//${window.location.host}/ws`;
+
+            let ws;
+            try {
+                ws = new WebSocket(wsUrl);
+            } catch (_) {
+                scheduleWsReconnect();
+                return;
+            }
+            realtimeSocket = ws;
+
+            ws.addEventListener('open', () => {
+                wsReconnectDelay = 1000;
+                if (sessionToken) {
+                    wsSend({ type: 'auth:participant', token: sessionToken });
                 }
+                if (hostToken && isHostLeaderboardOpen()) {
+                    const search = document.getElementById('hostSearchInput').value || '';
+                    wsSend({ type: 'auth:host', token: hostToken, filter: hostFilter, search });
+                }
+            });
+
+            ws.addEventListener('message', (event) => {
+                let msg;
+                try {
+                    msg = JSON.parse(event.data);
+                } catch (_) {
+                    return;
+                }
+                if (!msg || typeof msg.type !== 'string') return;
+                handleRealtimeMessage(msg.type, msg.payload);
+            });
+
+            ws.addEventListener('close', () => {
+                if (realtimeSocket === ws) {
+                    realtimeSocket = null;
+                    scheduleWsReconnect();
+                }
+            });
+
+            ws.addEventListener('error', () => {
+                // Close event handles reconnect cleanly
+            });
+        }
+
+        function scheduleWsReconnect() {
+            clearTimeout(wsReconnectTimer);
+            const delay = wsReconnectDelay;
+            wsReconnectDelay = Math.min(wsReconnectDelay * 2, 5000);
+            wsReconnectTimer = setTimeout(() => {
+                connectRealtimeSocket();
+            }, delay);
+        }
+
+        function handleRealtimeMessage(type, payload) {
+            if (type === 'lobby:update' && payload) {
+                applyLobbyState(payload);
+                return;
+            }
+
+            if (type === 'game:started' && payload) {
+                beginActiveQuizFromServer(payload);
+                return;
+            }
+
+            if (type === 'participant:sync' && payload) {
+                if (payload.status === 'waiting') {
+                    if (payload.lobby) applyLobbyState(payload.lobby);
+                } else if (payload.status === 'playing') {
+                    beginActiveQuizFromServer(payload);
+                } else if (payload.status === 'completed' && participantPhase !== 'results') {
+                    verifiedSources = Array.isArray(payload.sources) ? payload.sources : verifiedSources;
+                    showResults(payload);
+                }
+                return;
+            }
+
+            if (type === 'participant:ended' && payload) {
+                if (sessionToken && (participantPhase === 'lobby' || participantPhase === 'playing')) {
+                    handleSessionEndedByHost(payload.reason || 'Your session has been ended by the host.');
+                }
+                return;
+            }
+
+            if (type === 'host:leaderboard' && payload) {
+                if (isHostLeaderboardOpen()) {
+                    applyHostLeaderboardData(payload);
+                }
+                return;
+            }
+
+            if (type === 'host:unauthorized') {
+                hostToken = null;
+                closeHostLeaderboardModal();
+            }
+        }
+
+        function stopActiveQuizTimers() {
+            clearInterval(questionTimer);
+            questionTimer = null;
+            clearTimeout(nextQuestionTimeout);
+            nextQuestionTimeout = null;
+            clearInterval(presencePingInterval);
+            presencePingInterval = null;
+        }
+
+        function startPresencePing() {
+            clearInterval(presencePingInterval);
+            presencePingInterval = setInterval(() => {
+                if (!sessionToken) return;
+                wsSend({ type: 'participant:ping' });
+            }, 4000);
+        }
+
+        function updateWelcomeEnrollmentControls() {
+            const banner = document.getElementById('registrationStatusBanner');
+            const dot = document.getElementById('registrationStatusDot');
+            const text = document.getElementById('registrationStatusText');
+            const nameInput = document.getElementById('participantName');
+            const submitBtn = document.getElementById('enrollSubmitBtn');
+
+            const status = latestLobbyState.gameStatus || 'lobby';
+            const round = latestLobbyState.roundNumber || 1;
+            const waitingCount = Number(latestLobbyState.waitingCount) || 0;
+
+            if (status === 'lobby') {
+                banner.className = 'mb-5 rounded-xl px-3.5 py-2.5 text-xs font-medium border flex items-center justify-center gap-2 bg-emerald-950/50 border-emerald-700/70 text-emerald-200';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+                text.textContent = waitingCount > 0
+                    ? `Lobby Open • Round ${round} • ${waitingCount} devotee${waitingCount === 1 ? '' : 's'} waiting`
+                    : `Lobby Open • Round ${round} • Register to join the lobby`;
+
+                if (!isRegistering) {
+                    nameInput.disabled = false;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<span>Register &amp; Enter Lobby</span><i data-lucide="arrow-right" class="w-5 h-5"></i>';
+                    if (window.lucide) lucide.createIcons();
+                }
+            } else if (status === 'running') {
+                banner.className = 'mb-5 rounded-xl px-3.5 py-2.5 text-xs font-medium border flex items-center justify-center gap-2 bg-amber-950/60 border-amber-700/80 text-amber-200';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                text.textContent = 'Game in progress — registration is closed until the host stops the game.';
+
+                if (!isRegistering) {
+                    nameInput.disabled = true;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i><span>Registration Closed</span>';
+                    if (window.lucide) lucide.createIcons();
+                }
+            } else {
+                banner.className = 'mb-5 rounded-xl px-3.5 py-2.5 text-xs font-medium border flex items-center justify-center gap-2 bg-red-950/60 border-red-700/80 text-red-200';
+                dot.className = 'w-2 h-2 rounded-full bg-red-400 shrink-0';
+                text.textContent = 'Game over — no new registrations until the host stops the game.';
+
+                if (!isRegistering) {
+                    nameInput.disabled = true;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i data-lucide="lock" class="w-4 h-4"></i><span>Registration Locked</span>';
+                    if (window.lucide) lucide.createIcons();
+                }
+            }
+        }
+
+        function renderLobbyRoster(lobby) {
+            const list = Array.isArray(lobby?.waitingParticipants) ? lobby.waitingParticipants : [];
+            const countEl = document.getElementById('lobbyWaitingCount');
+            const containerEl = document.getElementById('lobbyParticipantsList');
+            countEl.textContent = `${list.length} Waiting`;
+
+            if (list.length === 0) {
+                containerEl.innerHTML = '<span class="text-xs text-saffron-200/50 italic">No devotees currently in lobby.</span>';
+                return;
+            }
+
+            containerEl.innerHTML = list.map((p) => {
+                const isSelf = currentParticipantId && p.id === currentParticipantId;
+                const badgeClass = isSelf
+                    ? 'bg-marigold/20 border-marigold text-marigold font-semibold'
+                    : 'bg-temple-card border-temple-border text-saffron-100';
+                return `<span class="inline-flex items-center px-3 py-1 rounded-full text-xs border ${badgeClass}">${escapeHtml(p.name)}${isSelf ? ' (You)' : ''}</span>`;
+            }).join('');
+        }
+
+        function applyLobbyState(lobby) {
+            if (!lobby || typeof lobby !== 'object') return;
+            latestLobbyState = lobby;
+            updateWelcomeEnrollmentControls();
+            if (participantPhase === 'lobby') {
+                renderLobbyRoster(lobby);
+            }
+        }
+
+        async function fetchInitialLobbyState() {
+            try {
+                const res = await fetch('/api/quiz/lobby-state');
+                if (!res.ok) return;
+                const data = await res.json();
+                applyLobbyState(data);
+            } catch (_) {}
+        }
+
+        function beginActiveQuizFromServer(data) {
+            if (!sessionToken || !data || !data.question) return;
+            // Idempotent guard: if already playing this exact question index, skip re-rendering
+            if (participantPhase === 'playing' && currentQuestion && currentQuestionIndex === (data.currentIndex || 0)) {
+                return;
+            }
+
+            participantPhase = 'playing';
+            totalQuestions = data.totalQuestions || totalQuestions || QUIZ_LENGTH;
+            currentQuestionIndex = data.currentIndex || 0;
+            score = data.score || 0;
+            currentQuestion = data.question;
+            verifiedSources = Array.isArray(data.sources) ? data.sources : verifiedSources;
+            isAnswerLocked = false;
+
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            startPresencePing();
+            renderCurrentQuestion();
+        }
+
+        function handleSessionEndedByHost(message) {
+            if (!sessionToken && participantPhase === 'welcome') return;
+            stopActiveQuizTimers();
+            wsSend({ type: 'participant:leave' });
+            sessionToken = null;
+            currentParticipantId = null;
+            currentParticipantName = '';
+            currentQuestion = null;
+            isAnswerLocked = false;
+            participantPhase = 'welcome';
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('sessionEndedMessage').textContent = message || 'Your quiz session has been ended by the host.';
+            document.getElementById('sessionEndedModal').classList.remove('hidden');
+        }
+
+        function dismissSessionEndedModal() {
+            document.getElementById('sessionEndedModal').classList.add('hidden');
+            returnToHome();
+        }
+
+        function returnToHome() {
+            stopActiveQuizTimers();
+            wsSend({ type: 'participant:leave' });
+            sessionToken = null;
+            currentParticipantId = null;
+            currentParticipantName = '';
+            currentQuestion = null;
+            currentQuestionIndex = 0;
+            totalQuestions = QUIZ_LENGTH;
+            score = 0;
+            verifiedSources = [];
+            isAnswerLocked = false;
+            isRegistering = false;
+            participantPhase = 'welcome';
+
+            document.getElementById('lobbyScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('welcomeScreen').classList.remove('hidden');
+            document.getElementById('answerFeedbackBox').classList.add('hidden');
+
+            const nameInput = document.getElementById('participantName');
+            nameInput.value = '';
+            clearNameValidationError();
+            hideEnrollApiError();
+            updateWelcomeEnrollmentControls();
+            fetchInitialLobbyState();
+        }
+
+        const QUIZ_SHARE_URL = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
+
+        function openQrZoomModal() {
+            document.getElementById('qrZoomModal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeQrZoomModal() {
+            document.getElementById('qrZoomModal').classList.add('hidden');
+        }
+
+        async function copyShareUrl(btnId) {
+            const btn = document.getElementById(btnId);
+            let copied = false;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(QUIZ_SHARE_URL);
+                    copied = true;
+                }
+            } catch (_) {
+                copied = false;
+            }
+            if (!copied) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = QUIZ_SHARE_URL;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    copied = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                } catch (_) {
+                    copied = false;
+                }
+            }
+            if (btn) {
+                const labelEl = btn.querySelector('span');
+                if (labelEl) {
+                    const prev = labelEl.textContent;
+                    labelEl.textContent = copied ? 'Copied!' : 'Copy Failed';
+                    setTimeout(() => {
+                        labelEl.textContent = prev;
+                    }, 2000);
+                }
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key !== 'Escape') return;
+            if (!document.getElementById('qrZoomModal').classList.contains('hidden')) {
+                closeQrZoomModal();
+            } else if (!document.getElementById('stopGameConfirmModal').classList.contains('hidden')) {
+                closeStopGameModal();
+            } else if (!document.getElementById('endSessionConfirmModal').classList.contains('hidden')) {
+                closeEndSessionModal();
+            } else if (!document.getElementById('resetConfirmModal').classList.contains('hidden')) {
+                closeResetModal();
+            } else if (!document.getElementById('hostAuthModal').classList.contains('hidden')) {
+                closeHostAuthModal();
+            } else if (isHostLeaderboardOpen()) {
+                closeHostLeaderboardModal();
             }
         });
 
         document.addEventListener('DOMContentLoaded', () => {
             if (window.lucide) lucide.createIcons();
-            cleanupStaleRecords();
+
+            const handleDelegatedEndSession = (e) => {
+                const btn = e.target.closest('button[data-end-session-id]');
+                if (!btn) return;
+                const participantId = btn.getAttribute('data-end-session-id');
+                if (participantId) {
+                    openEndSessionModal(participantId);
+                }
+            };
+
+            document.getElementById('hostLeaderboardTableBody').addEventListener('click', handleDelegatedEndSession);
+            document.getElementById('hostWaitingRosterList').addEventListener('click', handleDelegatedEndSession);
+            document.getElementById('hostActiveContestantsTicker').addEventListener('click', handleDelegatedEndSession);
+
+            fetchInitialLobbyState();
+            connectRealtimeSocket();
         });
 
-        function cleanupStaleRecords() {
-            const resetTs = parseInt(localStorage.getItem(STORAGE_KEY_RESET_TS) || '0', 10);
-            let raw = localStorage.getItem(STORAGE_KEY_PARTICIPANTS);
-            if (!raw) return;
-            try {
-                let map = JSON.parse(raw);
-                let cleaned = {};
-                for (let id in map) {
-                    if (map[id].lastUpdated > resetTs) {
-                        cleaned[id] = map[id];
-                    }
-                }
-                localStorage.setItem(STORAGE_KEY_PARTICIPANTS, JSON.stringify(cleaned));
-            } catch (e) {
-                localStorage.removeItem(STORAGE_KEY_PARTICIPANTS);
-            }
+        function clearNameValidationError() {
+            document.getElementById('nameValidationError').classList.add('hidden');
+            document.getElementById('participantName').classList.remove('border-red-500');
         }
 
-        function getParticipantMap() {
-            const resetTs = parseInt(localStorage.getItem(STORAGE_KEY_RESET_TS) || '0', 10);
-            let raw = localStorage.getItem(STORAGE_KEY_PARTICIPANTS);
-            if (!raw) return {};
-            try {
-                let map = JSON.parse(raw);
-                let valid = {};
-                for (let id in map) {
-                    if (map[id].lastUpdated > resetTs) {
-                        valid[id] = map[id];
-                    }
-                }
-                return valid;
-            } catch (e) {
-                return {};
-            }
+        function showEnrollApiError(message) {
+            const box = document.getElementById('enrollApiError');
+            box.textContent = message;
+            box.classList.remove('hidden');
         }
 
-        function upsertParticipantInStorage(record) {
-            const resetTs = parseInt(localStorage.getItem(STORAGE_KEY_RESET_TS) || '0', 10);
-            if (record.lastUpdated <= resetTs) return;
-
-            let map = getParticipantMap();
-            map[record.id] = record;
-            localStorage.setItem(STORAGE_KEY_PARTICIPANTS, JSON.stringify(map));
-
-            if (bc) {
-                bc.postMessage({ type: 'SYNC_PARTICIPANT', record });
-            }
-        }
-
-        function generateUniqueParticipantQuestions() {
-            let pool = JSON.parse(JSON.stringify(MASTER_QUESTION_POOL));
-            for (let i = pool.length - 1; i > 0; i--) {
-                let j = Math.floor(Math.random() * (i + 1));
-                [pool[i], pool[j]] = [pool[j], pool[i]];
-            }
-            let selected = pool.slice(0, 30);
-            return selected.map(q => {
-                let opts = q.options.map((text, idx) => ({ text, originalIdx: idx }));
-                for (let i = opts.length - 1; i > 0; i--) {
-                    let j = Math.floor(Math.random() * (i + 1));
-                    [opts[i], opts[j]] = [opts[j], opts[i]];
-                }
-                return {
-                    q: q.q,
-                    options: opts.map(o => o.text),
-                    correct: opts.findIndex(o => o.originalIdx === q.correct)
-                };
-            });
+        function hideEnrollApiError() {
+            const box = document.getElementById('enrollApiError');
+            box.textContent = '';
+            box.classList.add('hidden');
         }
 
         async function startParticipantQuiz(e) {
             e.preventDefault();
-            const nameInput = document.getElementById('participantName').value.trim();
-            if (!nameInput) return;
-
-            participantName = nameInput;
-            currentParticipantId = 'p_' + Math.random().toString(36).substr(2, 9) + '_' + Date.now();
-            currentQuestionIndex = 0;
-            score = 0;
-            correctCount = 0;
-            startTime = Date.now();
-
-            const submitBtn = document.getElementById('enrollSubmitBtn');
-            submitBtn.innerHTML = `<span>Invoking Unique Questions...</span>`;
-            submitBtn.disabled = true;
-
-            await new Promise(r => setTimeout(r, 400));
-            shuffledQuestions = generateUniqueParticipantQuestions();
-
-            document.getElementById('welcomeScreen').classList.add('hidden');
-            document.getElementById('quizScreen').classList.remove('hidden');
-
-            saveAndBroadcastProgress('playing');
-            startHeartbeat();
-            loadQuestion();
-        }
-
-        function startHeartbeat() {
-            clearInterval(heartbeatInterval);
-            heartbeatInterval = setInterval(() => {
-                if (currentParticipantId) {
-                    saveAndBroadcastProgress('playing');
-                }
-            }, 3000); // Ping every 3 seconds
-        }
-
-        function saveAndBroadcastProgress(status) {
-            if (!currentParticipantId) return;
-            const totalTimeSec = Math.floor((Date.now() - startTime) / 1000);
-            const answeredCount = currentQuestionIndex;
-            const accuracy = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
-
-            const record = {
-                id: currentParticipantId,
-                name: participantName,
-                score: score,
-                correctCount: correctCount,
-                answeredCount: answeredCount,
-                totalQuestions: 30,
-                accuracy: accuracy,
-                timeTaken: totalTimeSec,
-                status: status,
-                lastUpdated: Date.now()
-            };
-
-            upsertParticipantInStorage(record);
-        }
-
-        function loadQuestion() {
-            if (currentQuestionIndex >= shuffledQuestions.length) {
-                finishQuiz();
+            if (latestLobbyState.gameStatus !== 'lobby') {
+                updateWelcomeEnrollmentControls();
                 return;
             }
 
-            const qData = shuffledQuestions[currentQuestionIndex];
-            document.getElementById('questionCounter').innerText = `Q ${currentQuestionIndex + 1}/30`;
-            document.getElementById('liveScoreDisplay').innerText = `${score} Pts`;
-            document.getElementById('questionTitle').innerText = qData.q;
+            const inputEl = document.getElementById('participantName');
+            const nameInput = inputEl.value.trim();
+            if (!nameInput) {
+                document.getElementById('nameValidationError').classList.remove('hidden');
+                inputEl.classList.add('border-red-500');
+                inputEl.focus();
+                return;
+            }
 
-            const progressPct = (currentQuestionIndex / 30) * 100;
+            clearNameValidationError();
+            hideEnrollApiError();
+
+            isRegistering = true;
+            const submitBtn = document.getElementById('enrollSubmitBtn');
+            inputEl.disabled = true;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Fact-Checking &amp; Preparing 30 Unique Questions...</span>';
+
+            try {
+                const res = await fetch('/api/quiz/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: nameInput })
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    if (data.gameStatus) {
+                        latestLobbyState = { ...latestLobbyState, gameStatus: data.gameStatus, registrationOpen: data.gameStatus === 'lobby' };
+                    }
+                    throw new Error(data.error || 'Could not register right now. Please try again.');
+                }
+
+                isRegistering = false;
+                sessionToken = data.sessionToken;
+                currentParticipantId = data.participantId;
+                currentParticipantName = data.name || nameInput;
+                totalQuestions = data.totalQuestions || QUIZ_LENGTH;
+                currentQuestionIndex = 0;
+                score = 0;
+                currentQuestion = null;
+                verifiedSources = [];
+                isAnswerLocked = false;
+                participantPhase = 'lobby';
+
+                document.getElementById('lobbyParticipantName').textContent = currentParticipantName;
+                document.getElementById('welcomeScreen').classList.add('hidden');
+                document.getElementById('quizScreen').classList.add('hidden');
+                document.getElementById('resultsScreen').classList.add('hidden');
+                document.getElementById('lobbyScreen').classList.remove('hidden');
+
+                if (data.lobby) {
+                    applyLobbyState(data.lobby);
+                }
+
+                // Subscribe this WebSocket connection to our participant session for instant real-time start/updates
+                if (!wsSend({ type: 'auth:participant', token: sessionToken })) {
+                    connectRealtimeSocket();
+                }
+                if (window.lucide) lucide.createIcons();
+            } catch (err) {
+                isRegistering = false;
+                showEnrollApiError(err.message || 'Unable to register right now.');
+                updateWelcomeEnrollmentControls();
+            }
+        }
+
+        function updateTimerStyles() {
+            const timerDisplay = document.getElementById('timerDisplay');
+            const timerBadge = document.getElementById('timerBadge');
+            const timerIcon = document.getElementById('timerIcon');
+            timerDisplay.innerText = `${timeLeft}s`;
+            if (timeLeft <= 5) {
+                timerDisplay.classList.remove('text-marigold');
+                timerDisplay.classList.add('text-red-400');
+                timerBadge.classList.remove('border-temple-border');
+                timerBadge.classList.add('border-red-600');
+                if (timerIcon) {
+                    timerIcon.classList.remove('text-marigold');
+                    timerIcon.classList.add('text-red-400', 'animate-pulse');
+                }
+            } else {
+                timerDisplay.classList.remove('text-red-400');
+                timerDisplay.classList.add('text-marigold');
+                timerBadge.classList.remove('border-red-600');
+                timerBadge.classList.add('border-temple-border');
+                if (timerIcon) {
+                    timerIcon.classList.remove('text-red-400', 'animate-pulse');
+                    timerIcon.classList.add('text-marigold');
+                }
+            }
+        }
+
+        function renderCurrentQuestion() {
+            if (!currentQuestion) return;
+
+            isAnswerLocked = false;
+            document.getElementById('questionCounter').innerText = `Q ${currentQuestionIndex + 1}/${totalQuestions}`;
+            document.getElementById('liveScoreDisplay').innerText = `${score} Pts`;
+            document.getElementById('questionTitle').innerText = currentQuestion.q;
+
+            const feedbackBox = document.getElementById('answerFeedbackBox');
+            feedbackBox.classList.add('hidden');
+            feedbackBox.textContent = '';
+
+            const progressPct = ((currentQuestionIndex + 1) / totalQuestions) * 100;
             document.getElementById('quizProgressBar').style.width = `${progressPct}%`;
 
             const container = document.getElementById('optionsContainer');
             container.innerHTML = '';
 
-            qData.options.forEach((optText, idx) => {
+            currentQuestion.options.forEach((optText, idx) => {
                 const btn = document.createElement('button');
+                btn.type = 'button';
                 btn.className = "w-full text-left p-4 rounded-xl bg-temple-deep/80 border border-temple-border hover:border-marigold text-saffron-50 text-sm font-medium transition flex items-center justify-between group";
                 btn.innerHTML = `
                     <span class="flex items-center">
-                        <span class="w-7 h-7 rounded-lg bg-temple-card border border-temple-border flex items-center justify-center text-xs font-bold text-marigold mr-3 group-hover:bg-marigold group-hover:text-temple-deep transition">${String.fromCharCode(65 + idx)}</span>
-                        <span>${optText}</span>
+                        <span class="w-7 h-7 rounded-lg bg-temple-card border border-temple-border flex items-center justify-center text-xs font-bold text-marigold mr-3 shrink-0 group-hover:bg-marigold group-hover:text-temple-deep transition">${String.fromCharCode(65 + idx)}</span>
+                        <span>${escapeHtml(optText)}</span>
                     </span>
-                    <i data-lucide="chevron-right" class="w-4 h-4 text-saffron-200/40 group-hover:text-marigold transition"></i>
+                    <i data-lucide="chevron-right" class="w-4 h-4 text-saffron-200/40 group-hover:text-marigold transition shrink-0"></i>
                 `;
-                btn.onclick = () => selectAnswer(idx);
+                btn.onclick = () => submitAnswer(idx);
                 container.appendChild(btn);
             });
 
             if (window.lucide) lucide.createIcons();
 
-            timeLeft = 20;
-            document.getElementById('timerDisplay').innerText = `${timeLeft}s`;
+            timeLeft = QUESTION_TIME_LIMIT;
+            updateTimerStyles();
             clearInterval(questionTimer);
             questionTimer = setInterval(() => {
                 timeLeft--;
-                document.getElementById('timerDisplay').innerText = `${timeLeft}s`;
+                updateTimerStyles();
                 if (timeLeft <= 0) {
                     clearInterval(questionTimer);
-                    lockInAction(null);
+                    submitAnswer(null);
                 }
             }, 1000);
         }
 
-        function selectAnswer(selectedIndex) {
+        async function submitAnswer(selectedIndex) {
+            if (isAnswerLocked || !sessionToken) return;
+            isAnswerLocked = true;
             clearInterval(questionTimer);
-            lockInAction(selectedIndex);
-        }
 
-        function lockInAction(selectedIndex) {
-            const qData = shuffledQuestions[currentQuestionIndex];
-            const buttons = document.getElementById('optionsContainer').children;
+            const buttons = Array.from(document.getElementById('optionsContainer').children);
+            buttons.forEach(b => { b.disabled = true; });
 
-            Array.from(buttons).forEach(b => b.disabled = true);
+            try {
+                const res = await fetch('/api/quiz/answer', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${sessionToken}`
+                    },
+                    body: JSON.stringify({
+                        questionIndex: currentQuestionIndex,
+                        selectedIndex
+                    })
+                });
+                const data = await res.json();
 
-            if (selectedIndex !== null && selectedIndex === qData.correct) {
-                correctCount++;
-                const speedBonus = timeLeft * 5;
-                score += 100 + speedBonus;
-                if (buttons[selectedIndex]) {
+                if (!res.ok) {
+                    if (data.ended) {
+                        handleSessionEndedByHost(data.endedReason || data.error);
+                        return;
+                    }
+                    throw new Error(data.error || 'Could not verify answer.');
+                }
+
+                if (data.isCorrect && selectedIndex !== null && buttons[selectedIndex]) {
                     buttons[selectedIndex].classList.remove('bg-temple-deep/80', 'border-temple-border');
                     buttons[selectedIndex].classList.add('bg-emerald-950/80', 'border-emerald-600', 'text-emerald-200');
+                } else {
+                    if (selectedIndex !== null && buttons[selectedIndex]) {
+                        buttons[selectedIndex].classList.remove('bg-temple-deep/80', 'border-temple-border');
+                        buttons[selectedIndex].classList.add('bg-red-950/80', 'border-red-600', 'text-red-200');
+                    }
+                    if (typeof data.correctIndex === 'number' && buttons[data.correctIndex]) {
+                        buttons[data.correctIndex].classList.remove('bg-temple-deep/80', 'border-temple-border');
+                        buttons[data.correctIndex].classList.add('bg-emerald-950/80', 'border-emerald-600', 'text-emerald-200');
+                    }
                 }
-            } else if (selectedIndex !== null) {
-                if (buttons[selectedIndex]) {
-                    buttons[selectedIndex].classList.remove('bg-temple-deep/80', 'border-temple-border');
-                    buttons[selectedIndex].classList.add('bg-red-950/80', 'border-red-600', 'text-red-200');
+
+                score = data.totalScore;
+                document.getElementById('liveScoreDisplay').innerText = `${score} Pts`;
+
+                const feedbackBox = document.getElementById('answerFeedbackBox');
+                if (data.explanation) {
+                    feedbackBox.className = data.isCorrect
+                        ? 'rounded-xl px-4 py-3 mb-4 text-xs leading-relaxed border bg-emerald-950/60 border-emerald-700/70 text-emerald-100'
+                        : 'rounded-xl px-4 py-3 mb-4 text-xs leading-relaxed border bg-temple-deep/90 border-temple-border text-saffron-100';
+                    feedbackBox.textContent = data.isCorrect
+                        ? `+${data.pointsEarned} Pts — ${data.explanation}`
+                        : data.explanation;
+                    feedbackBox.classList.remove('hidden');
                 }
-                if (buttons[qData.correct]) {
-                    buttons[qData.correct].classList.remove('bg-temple-deep/80', 'border-temple-border');
-                    buttons[qData.correct].classList.add('bg-emerald-950/80', 'border-emerald-600', 'text-emerald-200');
+
+                if (isHostLeaderboardOpen()) {
+                    renderHostLeaderboard();
                 }
-            } else {
-                if (buttons[qData.correct]) {
-                    buttons[qData.correct].classList.add('bg-emerald-950/80', 'border-emerald-600');
-                }
+
+                nextQuestionTimeout = setTimeout(() => {
+                    if (!sessionToken) return;
+                    if (data.finished) {
+                        showResults(data);
+                    } else {
+                        currentQuestionIndex = data.nextIndex;
+                        currentQuestion = data.nextQuestion;
+                        renderCurrentQuestion();
+                    }
+                }, 850);
+            } catch (err) {
+                isAnswerLocked = false;
+                buttons.forEach(b => { b.disabled = false; });
+                const feedbackBox = document.getElementById('answerFeedbackBox');
+                feedbackBox.className = 'rounded-xl px-4 py-3 mb-4 text-xs leading-relaxed border bg-red-950/70 border-red-700 text-red-200';
+                feedbackBox.textContent = err.message || 'Network error while verifying answer. Please tap your choice again.';
+                feedbackBox.classList.remove('hidden');
             }
-
-            currentQuestionIndex++;
-            saveAndBroadcastProgress('playing');
-
-            setTimeout(() => {
-                loadQuestion();
-            }, 450);
         }
 
-        function finishQuiz() {
-            clearInterval(questionTimer);
-            clearInterval(heartbeatInterval);
-            saveAndBroadcastProgress('completed');
+        function showResults(summary) {
+            stopActiveQuizTimers();
+            wsSend({ type: 'participant:leave' });
+            sessionToken = null;
+            currentParticipantId = null;
+            currentQuestion = null;
+            participantPhase = 'results';
 
+            document.getElementById('lobbyScreen').classList.add('hidden');
             document.getElementById('quizScreen').classList.add('hidden');
             document.getElementById('resultsScreen').classList.remove('hidden');
 
-            const totalSec = Math.floor((Date.now() - startTime) / 1000);
-            document.getElementById('resFinalScore').innerText = `${score} Points`;
-            document.getElementById('resCorrectCount').innerText = `${correctCount} / 30`;
-            document.getElementById('resAccuracy').innerText = `${Math.round((correctCount / 30) * 100)}%`;
-            document.getElementById('resTimeTaken').innerText = `${totalSec}s`;
+            document.getElementById('resFinalScore').innerText = `${summary.totalScore} Points`;
+            document.getElementById('resCorrectCount').innerText = `${summary.correctCount} / ${summary.totalQuestions}`;
+            document.getElementById('resAccuracy').innerText = `${summary.accuracy}%`;
+            document.getElementById('resTimeTaken').innerText = `${summary.timeTaken}s`;
+
+            const sourcesBox = document.getElementById('verifiedSourcesBox');
+            const sourcesList = document.getElementById('verifiedSourcesList');
+            sourcesList.innerHTML = '';
+            if (verifiedSources.length > 0) {
+                verifiedSources.forEach(src => {
+                    const li = document.createElement('li');
+                    const a = document.createElement('a');
+                    a.href = src.uri;
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                    a.className = 'underline decoration-marigold/50 hover:text-marigold transition break-all';
+                    a.textContent = src.title || src.uri;
+                    li.appendChild(a);
+                    sourcesList.appendChild(li);
+                });
+                sourcesBox.classList.remove('hidden');
+            } else {
+                sourcesBox.classList.add('hidden');
+            }
         }
 
-        function openHostAuthModal() {
-            document.getElementById('hostAuthModal').classList.remove('hidden');
-            document.getElementById('hostPinInput').value = '';
-            document.getElementById('hostPinInput').focus();
+        function clearHostPinError() {
+            document.getElementById('hostPinError').classList.add('hidden');
+            document.getElementById('hostPinInput').classList.remove('border-red-500');
+        }
+
+        async function openHostAuthModal() {
+            if (hostToken) {
+                openHostLeaderboard();
+                return;
+            }
+
+            const modal = document.getElementById('hostAuthModal');
+            const titleEl = document.getElementById('hostAuthTitle');
+            const subtitleEl = document.getElementById('hostAuthSubtitle');
+            const submitBtn = document.getElementById('hostAuthSubmitBtn');
+            const pinInput = document.getElementById('hostPinInput');
+
+            pinInput.value = '';
+            clearHostPinError();
+
+            try {
+                const res = await fetch('/api/host/auth-status');
+                const status = await res.json();
+                hostAuthMode = status.configured ? 'login' : 'setup';
+            } catch (_) {
+                hostAuthMode = 'login';
+            }
+
+            if (hostAuthMode === 'setup') {
+                titleEl.textContent = 'Set Up Host PIN';
+                subtitleEl.textContent = 'Create a Host Security PIN (4+ characters) to protect the live leaderboard.';
+                pinInput.placeholder = 'Create Host PIN';
+                submitBtn.textContent = 'Save PIN & Open Leaderboard';
+            } else {
+                titleEl.textContent = 'Host Portal Access';
+                subtitleEl.textContent = 'Enter your Host Security PIN';
+                pinInput.placeholder = 'Enter PIN';
+                submitBtn.textContent = 'Unlock Leaderboard';
+            }
+
+            modal.classList.remove('hidden');
+            pinInput.focus();
         }
 
         function closeHostAuthModal() {
             document.getElementById('hostAuthModal').classList.add('hidden');
         }
 
-        function verifyHostPin(e) {
+        let lastWaitingRows = [];
+        let lastActiveRows = [];
+
+        function formatElapsedTimer(totalSeconds) {
+            const secs = Math.max(0, Math.floor(Number(totalSeconds) || 0));
+            const mins = Math.floor(secs / 60);
+            const rem = secs % 60;
+            return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+        }
+
+        function openHostLeaderboard() {
+            hideHostControlError();
+            document.getElementById('hostLeaderboardModal').classList.remove('hidden');
+            const search = document.getElementById('hostSearchInput').value || '';
+            if (!wsSend({ type: 'auth:host', token: hostToken, filter: hostFilter, search })) {
+                connectRealtimeSocket();
+            }
+            renderHostLeaderboard();
+        }
+
+        async function submitHostAuth(e) {
             e.preventDefault();
-            const pin = document.getElementById('hostPinInput').value.trim();
-            if (pin === '787898') {
+            const pinInput = document.getElementById('hostPinInput');
+            const pin = pinInput.value.trim();
+            const errEl = document.getElementById('hostPinError');
+
+            if (hostAuthMode === 'setup' && pin.length < 4) {
+                errEl.textContent = 'Host PIN must be at least 4 characters.';
+                errEl.classList.remove('hidden');
+                pinInput.classList.add('border-red-500');
+                pinInput.focus();
+                return;
+            }
+            if (!pin) {
+                errEl.textContent = 'Please enter the Host Security PIN.';
+                errEl.classList.remove('hidden');
+                pinInput.classList.add('border-red-500');
+                pinInput.focus();
+                return;
+            }
+
+            const endpoint = hostAuthMode === 'setup' ? '/api/host/setup' : '/api/host/login';
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ pin })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    errEl.textContent = data.error || 'Incorrect Security PIN.';
+                    errEl.classList.remove('hidden');
+                    pinInput.classList.add('border-red-500');
+                    pinInput.select();
+                    pinInput.focus();
+                    return;
+                }
+
+                hostToken = data.hostToken;
+                clearHostPinError();
                 closeHostAuthModal();
-                document.getElementById('hostLeaderboardModal').classList.remove('hidden');
-                renderHostLeaderboard();
-                
-                clearInterval(hostRefreshInterval);
-                hostRefreshInterval = setInterval(() => {
-                    if (!document.getElementById('hostLeaderboardModal').classList.contains('hidden')) {
-                        renderHostLeaderboard();
-                    } else {
-                        clearInterval(hostRefreshInterval);
-                    }
-                }, 2000);
-            } else {
-                alert('Incorrect Security PIN. Default is 787898');
+                openHostLeaderboard();
+            } catch (_) {
+                errEl.textContent = 'Unable to verify Host PIN right now. Please try again.';
+                errEl.classList.remove('hidden');
             }
         }
 
         function closeHostLeaderboardModal() {
-            clearInterval(hostRefreshInterval);
+            wsSend({ type: 'host:unsubscribe' });
             document.getElementById('hostLeaderboardModal').classList.add('hidden');
         }
 
         function syncHostDataNow() {
+            const icon = document.getElementById('hostSyncIcon');
+            if (icon) {
+                icon.classList.add('animate-spin');
+                setTimeout(() => icon.classList.remove('animate-spin'), 500);
+            }
+            const search = document.getElementById('hostSearchInput').value || '';
+            if (!wsSend({ type: 'host:subscribe', filter: hostFilter, search })) {
+                connectRealtimeSocket();
+            }
             renderHostLeaderboard();
+        }
+
+        function onHostSearchInput() {
+            const search = document.getElementById('hostSearchInput').value || '';
+            if (!wsSend({ type: 'host:subscribe', filter: hostFilter, search })) {
+                renderHostLeaderboard();
+            }
         }
 
         function setHostFilter(filter) {
             hostFilter = filter;
-            ['all', 'active', 'completed'].forEach(f => {
+            ['all', 'waiting', 'active', 'completed'].forEach(f => {
                 const btn = document.getElementById(`tabFilter${f.charAt(0).toUpperCase() + f.slice(1)}`);
+                if (!btn) return;
                 if (f === filter) {
                     btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-marigold text-temple-deep transition";
                 } else {
                     btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-temple-deep border border-temple-border text-saffron-200 hover:text-marigold transition";
                 }
             });
-            renderHostLeaderboard();
+            const search = document.getElementById('hostSearchInput').value || '';
+            if (!wsSend({ type: 'host:subscribe', filter: hostFilter, search })) {
+                renderHostLeaderboard();
+            }
+        }
+
+        function showHostControlError(message) {
+            const box = document.getElementById('hostControlError');
+            box.textContent = message;
+            box.classList.remove('hidden');
+        }
+
+        function hideHostControlError() {
+            const box = document.getElementById('hostControlError');
+            box.textContent = '';
+            box.classList.add('hidden');
+        }
+
+        async function startGameByHost() {
+            if (!hostToken) return;
+            hideHostControlError();
+            const btn = document.getElementById('hostStartGameBtn');
+            btn.disabled = true;
+            const search = document.getElementById('hostSearchInput').value || '';
+
+            try {
+                const res = await fetch('/api/host/start-game', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${hostToken}`
+                    },
+                    body: JSON.stringify({ filter: hostFilter, search })
+                });
+                if (res.status === 401) {
+                    hostToken = null;
+                    closeHostLeaderboardModal();
+                    return;
+                }
+                const data = await res.json();
+                if (!res.ok) {
+                    showHostControlError(data.error || 'Unable to start the game.');
+                    renderHostLeaderboard();
+                    return;
+                }
+                if (data.leaderboard) {
+                    applyHostLeaderboardData(data.leaderboard);
+                } else {
+                    renderHostLeaderboard();
+                }
+            } catch (_) {
+                showHostControlError('Network error while starting the game.');
+                renderHostLeaderboard();
+            }
+        }
+
+        function promptStopGame() {
+            if (hostCurrentGameStatus === 'finished') {
+                confirmStopGame();
+                return;
+            }
+            document.getElementById('stopGameConfirmModal').classList.remove('hidden');
+        }
+
+        function closeStopGameModal() {
+            document.getElementById('stopGameConfirmModal').classList.add('hidden');
+        }
+
+        async function confirmStopGame() {
+            closeStopGameModal();
+            if (!hostToken) return;
+            hideHostControlError();
+            const btn = document.getElementById('hostStopGameBtn');
+            btn.disabled = true;
+            const search = document.getElementById('hostSearchInput').value || '';
+
+            try {
+                const res = await fetch('/api/host/stop-game', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${hostToken}`
+                    },
+                    body: JSON.stringify({ filter: hostFilter, search })
+                });
+                if (res.status === 401) {
+                    hostToken = null;
+                    closeHostLeaderboardModal();
+                    return;
+                }
+                const data = await res.json();
+                if (!res.ok) {
+                    showHostControlError(data.error || 'Unable to stop the game.');
+                    renderHostLeaderboard();
+                    return;
+                }
+                if (data.leaderboard) {
+                    applyHostLeaderboardData(data.leaderboard);
+                } else {
+                    renderHostLeaderboard();
+                }
+            } catch (_) {
+                showHostControlError('Network error while stopping the game.');
+                renderHostLeaderboard();
+            }
         }
 
         function promptHostReset() {
@@ -696,85 +1554,313 @@
             document.getElementById('resetConfirmModal').classList.add('hidden');
         }
 
-        function confirmResetLeaderboard() {
-            const timestamp = Date.now();
-            localStorage.setItem(STORAGE_KEY_RESET_TS, timestamp);
-            localStorage.removeItem(STORAGE_KEY_PARTICIPANTS);
-
-            if (bc) {
-                bc.postMessage({ type: 'RESET_BOARD', timestamp });
-            }
+        async function confirmResetLeaderboard() {
+            if (!hostToken) return;
+            hideHostControlError();
+            const search = document.getElementById('hostSearchInput').value || '';
+            try {
+                const res = await fetch('/api/host/reset', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${hostToken}`
+                    },
+                    body: JSON.stringify({ filter: hostFilter, search })
+                });
+                if (res.status === 401) {
+                    hostToken = null;
+                    closeResetModal();
+                    closeHostLeaderboardModal();
+                    return;
+                }
+                const data = await res.json();
+                closeResetModal();
+                if (data.leaderboard) {
+                    applyHostLeaderboardData(data.leaderboard);
+                } else {
+                    renderHostLeaderboard();
+                }
+                return;
+            } catch (_) {}
 
             closeResetModal();
             renderHostLeaderboard();
         }
 
-        function hostEndSession(participantId, participantName) {
-            if (!confirm(`Are you sure you want to end the session for "${participantName}"?`)) return;
+        function openEndSessionModal(participantId) {
+            const participant = lastLeaderboardRows.find(p => p.id === participantId)
+                || lastWaitingRows.find(p => p.id === participantId)
+                || lastActiveRows.find(p => p.id === participantId);
+            if (!participant) return;
 
-            let map = getParticipantMap();
-            if (map[participantId]) {
-                map[participantId].status = 'completed';
-                map[participantId].lastUpdated = Date.now();
-                localStorage.setItem(STORAGE_KEY_PARTICIPANTS, JSON.stringify(map));
-            }
+            pendingEndSessionId = participantId;
+            const isWaiting = participant.status === 'waiting';
+            document.getElementById('endSessionConfirmTitle').textContent = isWaiting
+                ? 'Remove From Lobby?'
+                : 'End Participant Session?';
+            document.getElementById('endSessionConfirmMessage').textContent = isWaiting
+                ? `Are you sure you want to remove "${participant.name}" from the waiting lobby?`
+                : `Are you sure you want to end the active session for "${participant.name}"?`;
+            document.getElementById('confirmEndSessionBtn').textContent = isWaiting ? 'Remove' : 'End Session';
+            document.getElementById('endSessionConfirmModal').classList.remove('hidden');
+        }
 
-            localStorage.setItem(STORAGE_KEY_KICKED, JSON.stringify({ id: participantId, ts: Date.now() }));
-            if (bc) {
-                bc.postMessage({ type: 'KICK_PARTICIPANT', id: participantId });
+        function closeEndSessionModal() {
+            pendingEndSessionId = null;
+            document.getElementById('endSessionConfirmModal').classList.add('hidden');
+        }
+
+        async function confirmEndSession() {
+            if (!pendingEndSessionId || !hostToken) {
+                closeEndSessionModal();
+                return;
             }
+            const participantId = pendingEndSessionId;
+            closeEndSessionModal();
+            const search = document.getElementById('hostSearchInput').value || '';
+
+            try {
+                const res = await fetch('/api/host/end-session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${hostToken}`
+                    },
+                    body: JSON.stringify({ participantId, filter: hostFilter, search })
+                });
+                if (res.status === 401) {
+                    hostToken = null;
+                    closeHostLeaderboardModal();
+                    return;
+                }
+                const data = await res.json();
+                if (data.leaderboard) {
+                    applyHostLeaderboardData(data.leaderboard);
+                    return;
+                }
+            } catch (_) {}
 
             renderHostLeaderboard();
         }
 
-        function renderHostLeaderboard() {
-            const map = getParticipantMap();
-            let now = Date.now();
-            let participants = Object.values(map);
+        async function renderHostLeaderboard() {
+            if (!hostToken) return;
+            const searchQuery = document.getElementById('hostSearchInput').value || '';
+            const params = new URLSearchParams({
+                filter: hostFilter,
+                search: searchQuery
+            });
 
-            participants.forEach(p => {
-                if (p.status === 'playing' && (now - p.lastUpdated > 10000)) {
-                    p.status = 'inactive';
+            try {
+                const res = await fetch(`/api/host/leaderboard?${params.toString()}`, {
+                    headers: { Authorization: `Bearer ${hostToken}` }
+                });
+                if (res.status === 401) {
+                    hostToken = null;
+                    closeHostLeaderboardModal();
+                    return;
                 }
-            });
+                const board = await res.json();
+                applyHostLeaderboardData(board);
+            } catch (_) {}
+        }
 
-            participants.sort((a, b) => {
-                if (b.score !== a.score) return b.score - a.score;
-                if (b.correctCount !== a.correctCount) return b.correctCount - a.correctCount;
-                return a.timeTaken - b.timeTaken;
-            });
+        function updateHostGameControlBar(board) {
+            const status = board.gameStatus || 'lobby';
+            const round = board.roundNumber || 1;
+            const counts = board.counts || { all: 0, waiting: 0, active: 0, completed: 0 };
+            const waitingCount = Number(counts.waiting) || 0;
+            const activeCount = Number(counts.active) || 0;
+            const completedCount = Number(counts.completed) || 0;
+            const totalCount = Number(counts.all) || 0;
+            const elapsedSec = Number(board.roundElapsedSec) || 0;
+            hostCurrentGameStatus = status;
 
-            const activeList = participants.filter(p => p.status === 'playing');
-            const completedList = participants.filter(p => p.status === 'completed');
+            const badge = document.getElementById('hostGameStatusBadge');
+            const roundBadge = document.getElementById('hostRoundBadge');
+            const timerBadge = document.getElementById('hostRoundTimerBadge');
+            const hint = document.getElementById('hostGameStatusHint');
+            const startBtn = document.getElementById('hostStartGameBtn');
+            const startLabel = document.getElementById('hostStartGameLabel');
+            const stopBtn = document.getElementById('hostStopGameBtn');
+            const stopLabel = document.getElementById('hostStopGameLabel');
 
-            document.getElementById('tabFilterAll').innerText = `All (${participants.length})`;
-            document.getElementById('tabFilterActive').innerText = `🟢 Live (${activeList.length})`;
-            document.getElementById('tabFilterCompleted').innerText = `🏁 Finished (${completedList.length})`;
-            document.getElementById('activeCountBadge').innerText = `${activeList.length} Playing`;
+            roundBadge.textContent = `Round ${round}`;
+            document.getElementById('hostStatWaiting').textContent = String(waitingCount);
+            document.getElementById('hostStatPlaying').textContent = String(activeCount);
+            document.getElementById('hostStatCompleted').textContent = String(completedCount);
+            document.getElementById('hostStatTotal').textContent = String(totalCount);
 
+            if (status === 'lobby') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-700/80';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span>Lobby — Registration Open';
+                timerBadge.classList.add('hidden');
+                hint.textContent = waitingCount > 0
+                    ? `${waitingCount} devotee${waitingCount === 1 ? '' : 's'} waiting in the lobby. Click Start Game once everyone has registered.`
+                    : 'Waiting for devotees to register. Start Game unlocks once at least one participant joins the lobby.';
+                startBtn.disabled = waitingCount === 0;
+                startLabel.textContent = waitingCount > 0 ? `Start Game (${waitingCount})` : 'Start Game';
+                stopBtn.disabled = true;
+                stopLabel.textContent = 'Stop Game';
+            } else if (status === 'running') {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-950/80 text-amber-300 border border-amber-700/80';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>Live Game — Registration Locked';
+                timerBadge.textContent = `⏱ ${formatElapsedTimer(elapsedSec)}`;
+                timerBadge.classList.remove('hidden');
+                hint.textContent = `${activeCount} devotee${activeCount === 1 ? '' : 's'} currently playing. New registrations remain closed until you stop the game.`;
+                startBtn.disabled = true;
+                startLabel.textContent = 'Game Running';
+                stopBtn.disabled = false;
+                stopLabel.textContent = 'Stop Game';
+            } else {
+                badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-950/80 text-red-200 border border-red-700/80';
+                badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-400"></span>Game Over — Registration Locked';
+                timerBadge.textContent = `🏁 ${formatElapsedTimer(elapsedSec)}`;
+                timerBadge.classList.remove('hidden');
+                hint.textContent = 'All participants have finished. Registration stays locked until you click Stop Game to reopen the lobby.';
+                startBtn.disabled = true;
+                startLabel.textContent = 'Game Over';
+                stopBtn.disabled = false;
+                stopLabel.textContent = 'Stop Game & Reopen Lobby';
+            }
+        }
+
+        function applyHostLeaderboardData(board) {
+            if (!board || typeof board !== 'object') return;
+
+            updateHostGameControlBar(board);
+
+            const counts = board.counts || { all: 0, waiting: 0, active: 0, completed: 0 };
+            const waitingList = Array.isArray(board.waiting) ? board.waiting : [];
+            const activeList = Array.isArray(board.active) ? board.active : [];
+            const top3 = Array.isArray(board.top3) ? board.top3 : [];
+            const filtered = Array.isArray(board.participants) ? board.participants : [];
+            const currentRound = board.roundNumber || 1;
+            lastLeaderboardRows = filtered;
+            lastWaitingRows = waitingList;
+            lastActiveRows = activeList;
+
+            document.getElementById('tabFilterAll').innerText = `All (${counts.all})`;
+            document.getElementById('tabFilterWaiting').innerText = `⏳ Lobby (${counts.waiting || 0})`;
+            document.getElementById('tabFilterActive').innerText = `🟢 Live (${counts.active})`;
+            document.getElementById('tabFilterCompleted').innerText = `🏁 Finished (${counts.completed})`;
+            document.getElementById('activeCountBadge').innerText = `${counts.active} Playing`;
+
+            // Render Waiting in Lobby Live Roster
+            const waitingPanel = document.getElementById('hostWaitingRosterPanel');
+            const waitingRosterEl = document.getElementById('hostWaitingRosterList');
+            document.getElementById('waitingCountBadge').innerText = `${waitingList.length} Waiting`;
+            if (waitingList.length > 0) {
+                waitingPanel.classList.remove('hidden');
+                waitingRosterEl.innerHTML = waitingList.map(p => `
+                    <div class="inline-flex items-center gap-2.5 bg-temple-deep border border-marigold/40 rounded-xl px-3 py-2 text-xs">
+                        <span class="w-2 h-2 rounded-full bg-marigold shrink-0"></span>
+                        <span class="font-semibold text-saffron-50 max-w-[160px] truncate">${escapeHtml(p.name)}</span>
+                        <span class="text-[10px] text-saffron-200/60">Ready</span>
+                        <button type="button" data-end-session-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.name)} from lobby"
+                            class="ml-1 px-2 py-0.5 bg-red-950/70 hover:bg-red-900 border border-red-800/80 text-red-300 rounded-md text-[10px] font-semibold transition">
+                            Remove
+                        </button>
+                    </div>
+                `).join('');
+            } else {
+                waitingPanel.classList.add('hidden');
+                waitingRosterEl.innerHTML = '';
+            }
+
+            const liveScoreStats = board.liveScoreStats || {
+                rankedCount: 0,
+                topScore: 0,
+                leaderName: null,
+                averageScore: 0,
+                totalScore: 0,
+                totalCorrect: 0,
+                totalAnswered: 0,
+                averageAccuracy: 0
+            };
+            const recentScoreEvents = Array.isArray(board.recentScoreEvents) ? board.recentScoreEvents : [];
+
+            document.getElementById('hostLiveTopScore').textContent = `${liveScoreStats.topScore} Pts`;
+            document.getElementById('hostLiveLeaderName').textContent = liveScoreStats.leaderName
+                ? `Leader: ${liveScoreStats.leaderName}`
+                : 'No scores yet';
+            document.getElementById('hostLiveAvgScore').textContent = `${liveScoreStats.averageScore} Pts`;
+            document.getElementById('hostLiveAvgAccuracy').textContent = `${liveScoreStats.averageAccuracy}%`;
+            document.getElementById('hostLiveCorrectRatio').textContent = `${liveScoreStats.totalCorrect} / ${liveScoreStats.totalAnswered}`;
+
+            const feedCountEl = document.getElementById('hostLiveScoreFeedCount');
+            const feedEl = document.getElementById('hostLiveScoreFeed');
+            if (recentScoreEvents.length === 0) {
+                feedCountEl.textContent = 'Waiting for answers';
+                feedEl.innerHTML = '<p class="text-xs text-saffron-200/50 italic py-1">Live point updates will stream here as devotees answer questions...</p>';
+            } else {
+                feedCountEl.textContent = `Latest ${recentScoreEvents.length} update${recentScoreEvents.length === 1 ? '' : 's'}`;
+                feedEl.innerHTML = recentScoreEvents.map(ev => {
+                    const deltaBadge = ev.isCorrect
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800 shrink-0">+${ev.pointsEarned} Pts</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-950/70 text-red-300 border border-red-800/80 shrink-0">0 Pts</span>`;
+                    return `
+                        <div class="flex items-center justify-between gap-2 bg-temple-card/60 border border-temple-border/60 rounded-lg px-2.5 py-1.5 text-xs">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="w-1.5 h-1.5 rounded-full ${ev.isCorrect ? 'bg-emerald-400' : 'bg-red-400'} shrink-0"></span>
+                                <span class="font-semibold text-saffron-50 truncate">${escapeHtml(ev.name)}</span>
+                                <span class="text-[11px] text-saffron-200/65 shrink-0">Q${ev.questionNumber}/${ev.totalQuestions}</span>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                ${deltaBadge}
+                                <span class="font-bold text-marigold tabular-nums">${ev.totalScore} Pts</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Live Active Devotees Ticker
             const tickerEl = document.getElementById('hostActiveContestantsTicker');
             if (activeList.length === 0) {
                 tickerEl.innerHTML = `<span class="text-xs text-saffron-200/50 italic py-2">No devotees currently answering questions...</span>`;
             } else {
-                tickerEl.innerHTML = activeList.map(p => `
-                    <div class="bg-temple-deep border border-temple-border rounded-xl p-3 min-w-[200px] shrink-0 space-y-1.5 relative">
-                        <div class="flex justify-between items-center">
-                            <span class="font-bold text-xs text-saffron-50 truncate max-w-[120px]">${escapeHtml(p.name)}</span>
-                            <span class="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-800">Q ${p.answeredCount + 1}/30</span>
+                tickerEl.innerHTML = activeList.map(p => {
+                    const prog = getParticipantProgress(p);
+                    const isInactive = p.status === 'inactive';
+                    const cardBorder = isInactive ? 'border-amber-700/80' : 'border-temple-border';
+                    const statusPill = isInactive
+                        ? `<span class="text-[10px] bg-amber-950 text-amber-300 px-2 py-0.5 rounded-full border border-amber-700 shrink-0">⚠️ Inactive</span>`
+                        : `<span class="text-[10px] bg-emerald-950 text-emerald-300 px-2 py-0.5 rounded-full border border-emerald-800 shrink-0">${prog.activeQuestionLabel}</span>`;
+                    const lastDelta = typeof p.lastPointsEarned === 'number' && p.answeredCount > 0
+                        ? (p.lastPointsEarned > 0
+                            ? `<span class="text-[10px] font-bold text-emerald-300">+${p.lastPointsEarned}</span>`
+                            : `<span class="text-[10px] font-medium text-red-300/80">+0</span>`)
+                        : '';
+                    return `
+                        <div class="bg-temple-deep border ${cardBorder} rounded-xl p-3 min-w-[235px] shrink-0 space-y-2 relative">
+                            <div class="flex justify-between items-center gap-2">
+                                <span class="font-bold text-xs text-saffron-50 truncate max-w-[125px]">${escapeHtml(p.name)}</span>
+                                ${statusPill}
+                            </div>
+                            <div class="flex justify-between items-baseline text-[11px] text-saffron-200/75">
+                                <span class="inline-flex items-baseline gap-1.5">
+                                    <span>Live Score:</span>
+                                    <strong class="font-cinzel text-sm text-marigold">${p.score}</strong>
+                                    ${lastDelta}
+                                </span>
+                                <span>${p.correctCount}/${p.answeredCount} ✓ • ${p.timeTaken}s</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="flex-grow bg-temple-card rounded-full h-1.5 overflow-hidden">
+                                    <div class="bg-marigold h-full transition-all duration-300" style="width: ${prog.percent}%"></div>
+                                </div>
+                                <button type="button" data-end-session-id="${escapeHtml(p.id)}" aria-label="End session for ${escapeHtml(p.name)}"
+                                    class="px-2 py-0.5 bg-red-950/60 hover:bg-red-900 border border-red-800/80 text-red-300 rounded text-[10px] font-semibold transition shrink-0">
+                                    End
+                                </button>
+                            </div>
                         </div>
-                        <div class="flex justify-between items-center text-[11px] text-saffron-200/70">
-                            <span>Score: <strong class="text-marigold">${p.score}</strong></span>
-                            <span>${p.accuracy}% Acc</span>
-                        </div>
-                        <div class="w-full bg-temple-card rounded-full h-1 overflow-hidden">
-                            <div class="bg-marigold h-full" style="width: ${((p.answeredCount + 1) / 30) * 100}%"></div>
-                        </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
             }
 
             const podiumEl = document.getElementById('hostPodiumContainer');
-            const top3 = participants.slice(0, 3);
             const podiumStyles = [
                 { border: 'border-amber-400', badge: 'bg-amber-400 text-temple-deep', label: '1st Winner' },
                 { border: 'border-slate-300', badge: 'bg-slate-300 text-temple-deep', label: '2nd Runner-up' },
@@ -810,58 +1896,66 @@
                 `;
             }).join('');
 
-            const searchQuery = (document.getElementById('hostSearchInput').value || '').toLowerCase();
-            let filtered = participants.filter(p => {
-                if (hostFilter === 'active' && p.status !== 'playing') return false;
-                if (hostFilter === 'completed' && p.status !== 'completed') return false;
-                if (searchQuery && !p.name.toLowerCase().includes(searchQuery)) return false;
-                return true;
-            });
-
             const tbody = document.getElementById('hostLeaderboardTableBody');
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-8 text-saffron-200/50 italic">No participant records match your criteria.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="8" class="text-center py-8 text-saffron-200/50 italic">No participant records match your criteria.</td></tr>`;
                 return;
             }
 
             tbody.innerHTML = filtered.map((p) => {
-                const rank = participants.findIndex(x => x.id === p.id) + 1;
+                const prog = getParticipantProgress(p);
                 let statusBadge = '';
-                if (p.status === 'playing') {
-                    statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>Playing Q${p.answeredCount + 1}</span>`;
+                if (p.status === 'waiting') {
+                    statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-saffron-900/60 text-marigold border border-marigold/40">⏳ Waiting in Lobby</span>`;
+                } else if (p.status === 'playing') {
+                    statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 animate-pulse"></span>Playing Q${prog.currentQuestion}</span>`;
                 } else if (p.status === 'inactive') {
                     statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-950 text-amber-300 border border-amber-800">⚠️ Inactive</span>`;
                 } else {
                     statusBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-temple-deep text-marigold border border-temple-border">✓ Completed</span>`;
                 }
-                
-                const actionBtn = p.status === 'playing' || p.status === 'inactive'
-                    ? `<button onclick="hostEndSession('${p.id}', '${escapeHtml(p.name)}')" class="px-2.5 py-1 bg-red-950/60 hover:bg-red-900 border border-red-800 text-red-300 rounded-lg text-xs font-semibold transition">End Session</button>`
-                    : `<span class="text-xs text-saffron-200/40 italic">Finished</span>`;
+
+                let actionBtn = `<span class="text-xs text-saffron-200/40 italic">Finished</span>`;
+                if (p.status === 'waiting') {
+                    actionBtn = `<button type="button" data-end-session-id="${escapeHtml(p.id)}" aria-label="Remove ${escapeHtml(p.name)} from lobby" class="px-2.5 py-1 bg-red-950/60 hover:bg-red-900 border border-red-800 text-red-300 rounded-lg text-xs font-semibold transition">Remove</button>`;
+                } else if (p.status === 'playing' || p.status === 'inactive') {
+                    actionBtn = `<button type="button" data-end-session-id="${escapeHtml(p.id)}" aria-label="End session for ${escapeHtml(p.name)}" class="px-2.5 py-1 bg-red-950/60 hover:bg-red-900 border border-red-800 text-red-300 rounded-lg text-xs font-semibold transition">End Session</button>`;
+                }
+
+                const rankDisplay = p.rank == null ? '<span class="text-saffron-200/40">—</span>' : `#${p.rank}`;
+                const timeDisplay = p.status === 'waiting' ? '<span class="text-saffron-200/40">—</span>' : `${p.timeTaken}s`;
+                const roundTag = currentRound > 1 && p.roundNumber
+                    ? `<span class="ml-1.5 text-[10px] font-normal px-1.5 py-0.5 rounded bg-temple-deep border border-temple-border text-saffron-200/70">R${p.roundNumber}</span>`
+                    : '';
+
+                const tableScoreDelta = p.status !== 'waiting' && typeof p.lastPointsEarned === 'number' && p.answeredCount > 0
+                    ? (p.lastPointsEarned > 0
+                        ? `<span class="ml-1 text-[10px] font-semibold text-emerald-300">+${p.lastPointsEarned}</span>`
+                        : `<span class="ml-1 text-[10px] font-normal text-saffron-200/45">+0</span>`)
+                    : '';
 
                 return `
                     <tr class="hover:bg-temple-card/50 transition">
-                        <td class="py-3 px-3 font-cinzel font-bold text-marigold">#${rank}</td>
-                        <td class="py-3 px-3 font-semibold text-saffron-50">${escapeHtml(p.name)}</td>
+                        <td class="py-3 px-3 font-cinzel font-bold text-marigold">${rankDisplay}</td>
+                        <td class="py-3 px-3 font-semibold text-saffron-50">${escapeHtml(p.name)}${roundTag}</td>
                         <td class="py-3 px-3">${statusBadge}</td>
                         <td class="py-3 px-3">
                             <div class="flex items-center space-x-2">
-                                <span class="text-xs text-saffron-200/70">${p.answeredCount + 1}/30</span>
+                                <span class="text-xs text-saffron-200/70">${prog.label}</span>
                                 <div class="w-16 bg-temple-deep rounded-full h-1.5 overflow-hidden">
-                                    <div class="bg-marigold h-full" style="width: ${((p.answeredCount + 1) / 30) * 100}%"></div>
+                                    <div class="bg-marigold h-full" style="width: ${prog.percent}%"></div>
                                 </div>
                             </div>
                         </td>
-                        <td class="py-3 px-3 text-right font-bold text-marigold">${p.score}</td>
-                        <td class="py-3 px-3 text-right text-saffron-100">${p.accuracy}%</td>
+                        <td class="py-3 px-3 text-right whitespace-nowrap">
+                            <span class="font-bold text-marigold">${p.score} <span class="text-[10px] font-normal text-saffron-200/60">Pts</span></span>${tableScoreDelta}
+                        </td>
+                        <td class="py-3 px-3 text-right text-saffron-100 whitespace-nowrap">${p.accuracy}% <span class="text-[10px] text-saffron-200/55">(${p.correctCount}/${p.answeredCount})</span></td>
+                        <td class="py-3 px-3 text-right text-xs text-saffron-200/80">${timeDisplay}</td>
                         <td class="py-3 px-3 text-right">${actionBtn}</td>
                     </tr>
                 `;
             }).join('');
-        }
-
-        function escapeHtml(text) {
-            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
         }
     </script>
 </body>
