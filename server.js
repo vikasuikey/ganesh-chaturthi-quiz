@@ -78,6 +78,21 @@ function createApp(options = {}) {
   app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
 
+  const allowedOrigins = new Set(['https://vikasuikey.github.io']);
+  app.use('/api', (req, res, next) => {
+    const origin = req.headers.origin;
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+    }
+    if (req.method === 'OPTIONS') {
+      return res.sendStatus(204);
+    }
+    return next();
+  });
+
   const sessionsById = new Map();
   const sessionIdByToken = new Map();
   const hostTokens = new Set();

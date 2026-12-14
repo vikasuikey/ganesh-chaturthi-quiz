@@ -704,8 +704,24 @@ test('GET /api/qr serves valid SVG QR code for the quiz share URL and host admin
     const resetBody = await resetRes.json();
     assert.equal(resetBody.leaderboard.recentScoreEvents.length, 0);
     assert.equal(resetBody.leaderboard.liveScoreStats.topScore, 0);
+
+    // Verify index.html uses inline SVG QR code (no /api/qr img tag) and relative ./quiz-logic.js for static subpath hosting
+    const html = await (await fetch(`${srv.baseUrl}/`)).text();
+    assert.match(html, /<svg id="homeQrCode"/);
+    assert.match(html, /<svg id="modalQrCode"/);
+    assert.doesNotMatch(html, /src="\/api\/qr"/);
+    assert.match(html, /<script src="\.\/quiz-logic\.js"><\/script>/);
+
+    // Verify CORS preflight & response headers for https://vikasuikey.github.io
+    const corsPre = await fetch(`${srv.baseUrl}/api/quiz/register`, {
+      method: 'OPTIONS',
+      headers: { Origin: 'https://vikasuikey.github.io' }
+    });
+    assert.equal(corsPre.status, 204);
+    assert.equal(corsPre.headers.get('access-control-allow-origin'), 'https://vikasuikey.github.io');
   } finally {
     await srv.close();
   }
 });
+
 
