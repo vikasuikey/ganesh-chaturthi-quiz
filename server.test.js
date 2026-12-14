@@ -866,10 +866,20 @@ test('dynamic live-URL share info, /api/qr?live=1 sanitization, and Live Score M
     assert.equal(badHostQr.status, 200);
     assert.equal(badHostQr.headers.get('x-qr-target-url'), 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/');
 
-    // Verify Top 3 Leading panel lives inside Live Score Monitor and duplicate hostPodiumContainer is removed
+    // Verify Top 3 Leading panel lives inside Live Score Monitor, duplicate hostPodiumContainer is removed,
+    // and GitHub Pages automatically loads ./config.js while keeping QR locked to https://vikasuikey.github.io/ganesh-chaturthi-quiz/
     const html = await (await fetch(`${srv.baseUrl}/`)).text();
     assert.match(html, /id="hostLiveScorePanel"[\s\S]*id="hostLiveTop3Container"/);
     assert.doesNotMatch(html, /id="hostPodiumContainer"/);
+    assert.match(html, /<script src="\.\/config\.js"><\/script>/);
+    assert.match(html, /window\.QUIZ_CONFIG/);
+    assert.doesNotMatch(html, /syncLiveShareQr/);
+
+    const configRes = await fetch(`${srv.baseUrl}/config.js`);
+    assert.equal(configRes.status, 200);
+    assert.match(configRes.headers.get('content-type') || '', /javascript/);
+    const configBody = await configRes.text();
+    assert.match(configBody, /API_BASE_URL:\s*'https:\/\/ganesh-chaturthi-live-quiz\.onrender\.com'/);
   } finally {
     await srv.close();
   }

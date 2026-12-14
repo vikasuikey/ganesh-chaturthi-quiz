@@ -588,6 +588,7 @@
     </footer>
 
     <!-- SHARED QUIZ LOGIC & APP SCRIPT -->
+    <script src="./config.js"></script>
     <script src="./quiz-logic.js"></script>
     <script>
         const QuizLogicSafe = window.QuizLogic || {
@@ -622,21 +623,32 @@
             getParticipantProgress
         } = QuizLogicSafe;
 
-        function resolveApiBase() {
+        function normalizeApiOrigin(rawUrl) {
+            if (!rawUrl || typeof rawUrl !== 'string') return '';
             try {
-                const param = new URLSearchParams(window.location.search).get('api');
-                if (param) {
-                    const parsed = new URL(param);
-                    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
-                        return parsed.origin + parsed.pathname.replace(/\/+$/, '');
-                    }
+                const parsed = new URL(rawUrl.trim());
+                if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+                    return parsed.origin + parsed.pathname.replace(/\/+$/, '');
                 }
             } catch (_) {}
             return '';
         }
 
+        function resolveApiBase() {
+            const paramUrl = normalizeApiOrigin(new URLSearchParams(window.location.search).get('api'));
+            if (paramUrl) return paramUrl;
+
+            const host = (window.location.hostname || '').toLowerCase();
+            if (host.endsWith('.github.io')) {
+                const configured = normalizeApiOrigin(window.QUIZ_CONFIG && window.QUIZ_CONFIG.API_BASE_URL);
+                if (configured) return configured;
+            }
+            return '';
+        }
+
         const API_BASE = resolveApiBase();
         let backendUnavailableOnStaticHost = false;
+        let lobbyRetryTimer = null;
 
         function apiUrl(path) {
             return `${API_BASE}${path}`;
@@ -655,9 +667,15 @@
         async function parseApiJson(res) {
             const contentType = (res.headers.get('content-type') || '').toLowerCase();
             if (!contentType.includes('application/json')) {
+                if (res.status === 502 || res.status === 503 || res.status === 504) {
+                    throw new Error('Live quiz server is waking up. Please wait a few seconds and try again.');
+                }
                 if (res.status === 404 || res.status === 405) {
-                    backendUnavailableOnStaticHost = true;
-                    throw new Error('Live quiz backend is not reachable on this static GitHub Pages URL. Open the live hosted Node.js app server (or append ?api=https://your-server-url) to register and play.');
+                    if (!API_BASE) {
+                        backendUnavailableOnStaticHost = true;
+                        throw new Error('Live quiz backend is not configured yet. Connect this GitHub repo to Render and set API_BASE_URL in config.js.');
+                    }
+                    throw new Error('Live quiz backend on Render is not live yet. Check your Render Web Service URL in config.js.');
                 }
                 throw new Error('Unexpected response from quiz server. Please try again.');
             }
@@ -917,24 +935,33 @@
             }
         }
 
-        async function fetchInitialLobbyState() {
+        async function fetchInitialLobbyState(attempt = 0) {
+            clearTimeout(lobbyRetryTimer);
             try {
                 const res = await fetch(apiUrl('/api/quiz/lobby-state'));
                 const contentType = (res.headers.get('content-type') || '').toLowerCase();
                 if (!contentType.includes('application/json')) {
-                    if (res.status === 404 || res.status === 405) {
+                    if (!API_BASE && (res.status === 404 || res.status === 405)) {
                         backendUnavailableOnStaticHost = true;
                         clearTimeout(wsReconnectTimer);
                         if (realtimeSocket) {
                             try { realtimeSocket.close(); } catch (_) {}
                         }
+                        return;
+                    }
+                    if ((res.status === 502 || res.status === 503 || res.status === 504) && attempt < 10) {
+                        lobbyRetryTimer = setTimeout(() => fetchInitialLobbyState(attempt + 1), 3500);
                     }
                     return;
                 }
                 if (!res.ok) return;
                 const data = await res.json();
                 applyLobbyState(data);
-            } catch (_) {}
+            } catch (_) {
+                if (API_BASE && attempt < 10) {
+                    lobbyRetryTimer = setTimeout(() => fetchInitialLobbyState(attempt + 1), 3500);
+                }
+            }
         }
 
         function beginActiveQuizFromServer(data) {
@@ -1014,49 +1041,7 @@
             fetchInitialLobbyState();
         }
 
-        let activeShareUrl = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
-
-        function applyLiveQrImage(containerId, elementId, qrSrc, sizeClass, targetUrl) {
-            const container = document.getElementById(containerId);
-            if (!container) return;
-            const img = document.createElement('img');
-            img.id = elementId;
-            img.src = qrSrc;
-            img.alt = `QR code to open ${targetUrl}`;
-            img.className = `${sizeClass} block rounded-lg`;
-            img.decoding = 'async';
-            img.addEventListener('load', () => {
-                container.replaceChildren(img);
-            });
-        }
-
-        async function syncLiveShareQr() {
-            try {
-                const res = await fetch(apiUrl('/api/share-info'));
-                const contentType = (res.headers.get('content-type') || '').toLowerCase();
-                if (!res.ok || !contentType.includes('application/json')) return;
-                const info = await res.json();
-                if (!info || !info.liveUrl || info.isLocalhost) return;
-                if (!/^https:\/\//i.test(info.liveUrl)) return;
-
-                activeShareUrl = info.liveUrl;
-                const homeLink = document.getElementById('homeQuizShareLink');
-                if (homeLink) {
-                    homeLink.href = info.liveUrl;
-                    homeLink.textContent = info.liveUrl;
-                }
-                const modalLink = document.getElementById('modalQuizShareUrl');
-                if (modalLink) {
-                    modalLink.textContent = info.liveUrl;
-                }
-
-                const liveQrSrc = apiUrl('/api/qr?live=1');
-                applyLiveQrImage('homeQrContainer', 'homeQrCode', liveQrSrc, 'w-44 h-44', info.liveUrl);
-                applyLiveQrImage('modalQrContainer', 'modalQrCode', liveQrSrc, 'w-60 h-60 sm:w-64 sm:h-64', info.liveUrl);
-            } catch (_) {
-                // Keep embedded inline SVG QR code on static hosts or offline environments
-            }
-        }
+        const QUIZ_SHARE_URL = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
 
         function openQrZoomModal() {
             document.getElementById('qrZoomModal').classList.remove('hidden');
@@ -1072,7 +1057,7 @@
             let copied = false;
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(activeShareUrl);
+                    await navigator.clipboard.writeText(QUIZ_SHARE_URL);
                     copied = true;
                 }
             } catch (_) {
@@ -1081,7 +1066,7 @@
             if (!copied) {
                 try {
                     const ta = document.createElement('textarea');
-                    ta.value = activeShareUrl;
+                    ta.value = QUIZ_SHARE_URL;
                     ta.setAttribute('readonly', '');
                     ta.style.position = 'fixed';
                     ta.style.opacity = '0';
@@ -1142,7 +1127,6 @@
             document.getElementById('hostActiveContestantsTicker').addEventListener('click', handleDelegatedEndSession);
 
             fetchInitialLobbyState();
-            syncLiveShareQr();
             connectRealtimeSocket();
         });
 

@@ -15,6 +15,7 @@ const {
 
 const indexPath = path.join(__dirname, 'index.html');
 const quizLogicPath = path.join(__dirname, 'quiz-logic.js');
+const configPath = path.join(__dirname, 'config.js');
 const QUIZ_SHARE_URL = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
 const SAFE_HOST_PATTERN = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/;
 const qrSvgCache = new Map();
@@ -623,6 +624,11 @@ function createApp(options = {}) {
   app.get('/quiz-logic.js', (_req, res) => {
     res.type('application/javascript');
     res.sendFile(quizLogicPath);
+  });
+
+  app.get('/config.js', (_req, res) => {
+    res.type('application/javascript');
+    res.sendFile(configPath);
   });
 
   // --- PUBLIC LOBBY STATE ---
