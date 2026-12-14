@@ -682,6 +682,17 @@
             return res.json();
         }
 
+        function formatApiError(err, fallbackMessage) {
+            const msg = err && err.message ? String(err.message) : '';
+            if (err instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(msg)) {
+                if (API_BASE) {
+                    return `Cannot connect to live backend (${API_BASE}). Make sure your Render Web Service is deployed and running, and that its exact URL is set in config.js.`;
+                }
+                return 'Cannot connect to the live quiz server right now. Please check your connection and try again.';
+            }
+            return msg || fallbackMessage;
+        }
+
         let sessionToken = null;
         let currentParticipantId = null;
         let currentParticipantName = '';
@@ -1217,7 +1228,7 @@
                 if (window.lucide) lucide.createIcons();
             } catch (err) {
                 isRegistering = false;
-                showEnrollApiError(err.message || 'Unable to register right now.');
+                showEnrollApiError(formatApiError(err, 'Unable to register right now.'));
                 updateWelcomeEnrollmentControls();
             }
         }
@@ -1548,7 +1559,7 @@
                 closeHostAuthModal();
                 openHostLeaderboard();
             } catch (err) {
-                errEl.textContent = err?.message || 'Unable to verify Host PIN right now. Please try again.';
+                errEl.textContent = formatApiError(err, 'Unable to verify Host PIN right now. Please try again.');
                 errEl.classList.remove('hidden');
             }
         }
