@@ -121,7 +121,7 @@
                         <span>Scan to Join Quiz</span>
                     </div>
 
-                    <div class="bg-white p-2.5 rounded-2xl shadow-lg border-2 border-marigold/60 mb-3">
+                    <div id="homeQrContainer" class="bg-white p-2.5 rounded-2xl shadow-lg border-2 border-marigold/60 mb-3">
                         <svg id="homeQrCode" role="img" aria-label="QR code to open https://vikasuikey.github.io/ganesh-chaturthi-quiz/" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" width="176" height="176" class="w-44 h-44 block rounded-lg">
                             <title>QR code for https://vikasuikey.github.io/ganesh-chaturthi-quiz/</title>
                             <path fill="#ffffff" d="M0 0h37v37H0z"/>
@@ -398,6 +398,18 @@
                     </div>
                 </div>
 
+                <!-- Top 3 Leading Participants (Live Standings) -->
+                <div class="bg-temple-deep/75 border border-marigold/35 rounded-xl p-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-marigold flex items-center gap-1.5">
+                            <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-400"></i>
+                            Top 3 Leading Now
+                        </span>
+                        <span id="hostLiveTop3Status" class="text-[11px] text-saffron-200/70">Waiting for scores</span>
+                    </div>
+                    <div id="hostLiveTop3Container" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+                </div>
+
                 <div class="bg-temple-deep/70 border border-temple-border/70 rounded-xl p-3">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-[11px] font-semibold uppercase tracking-wider text-saffron-200/70">Live Score Feed</span>
@@ -420,9 +432,6 @@
                 </div>
                 <div id="hostWaitingRosterList" class="flex flex-wrap gap-2.5"></div>
             </div>
-
-            <!-- Podium Top 3 -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4" id="hostPodiumContainer"></div>
 
             <!-- Live Playing Ticker Strip -->
             <div class="bg-temple-card/80 border border-temple-border rounded-2xl p-4">
@@ -551,14 +560,14 @@
             </button>
             <p class="text-[11px] font-semibold uppercase tracking-widest text-marigold mb-1">Ganesh Chaturthi Quiz</p>
             <h3 id="qrZoomTitle" class="font-cinzel text-xl font-bold text-saffron-50 mb-4">Scan QR Code to Join</h3>
-            <div class="bg-white p-4 rounded-2xl shadow-xl border-2 border-marigold/70 inline-block mb-4">
+            <div id="modalQrContainer" class="bg-white p-4 rounded-2xl shadow-xl border-2 border-marigold/70 inline-block mb-4">
                 <svg id="modalQrCode" role="img" aria-label="Enlarged QR code to open https://vikasuikey.github.io/ganesh-chaturthi-quiz/" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges" width="256" height="256" class="w-60 h-60 sm:w-64 sm:h-64 block rounded-lg">
                     <title>Enlarged QR code for https://vikasuikey.github.io/ganesh-chaturthi-quiz/</title>
                     <path fill="#ffffff" d="M0 0h37v37H0z"/>
                     <path fill="none" stroke="#250807" stroke-width="1" d="M2 2.5h7m1 0h2m2 0h3m2 0h1m8 0h7M2 3.5h1m5 0h1m1 0h7m1 0h1m1 0h2m6 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h2m4 0h1m1 0h1m1 0h2m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m2 0h4m1 0h3m1 0h5m1 0h1m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h3m3 0h1m4 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m3 0h8m1 0h1m3 0h2m1 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M11 9.5h1m1 0h1m1 0h1m1 0h2m1 0h1m3 0h1m1 0h1M2 10.5h1m2 0h6m1 0h2m2 0h1m1 0h2m5 0h1m1 0h1m2 0h1m1 0h3M2 11.5h1m3 0h2m1 0h2m2 0h9m1 0h3m4 0h4M2 12.5h1m1 0h1m3 0h3m2 0h1m1 0h1m1 0h2m4 0h3m2 0h1m1 0h5M5 13.5h1m1 0h1m1 0h1m2 0h4m1 0h1m2 0h3m2 0h3m1 0h1m2 0h2M3 14.5h1m1 0h1m2 0h2m1 0h3m1 0h1m3 0h1m1 0h2m2 0h2m1 0h2m4 0h1M2 15.5h1m1 0h1m2 0h1m2 0h2m2 0h1m1 0h1m2 0h7m3 0h1m2 0h1M3 16.5h2m1 0h3m5 0h1m2 0h1m2 0h5m1 0h1m1 0h4M3 17.5h2m4 0h1m4 0h1m1 0h1m1 0h1m1 0h2m5 0h1m3 0h2m1 0h1M2 18.5h4m1 0h5m3 0h1m1 0h1m3 0h2m1 0h8M3 19.5h1m1 0h2m2 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h1M2 20.5h1m1 0h2m1 0h2m1 0h3m2 0h3m1 0h7m2 0h2m1 0h2m1 0h1M4 21.5h1m5 0h2m1 0h1m2 0h1m7 0h5m1 0h4M2 22.5h2m1 0h2m1 0h3m1 0h2m1 0h2m1 0h1m1 0h1m4 0h1m3 0h1m1 0h1m2 0h1M2 23.5h1m3 0h2m2 0h2m3 0h1m5 0h3m1 0h1m1 0h1m1 0h2M2 24.5h1m2 0h1m2 0h1m2 0h5m3 0h1m2 0h1m2 0h4m1 0h5M2 25.5h1m1 0h3m2 0h2m6 0h1m1 0h1m1 0h1m4 0h1m1 0h1m1 0h5M2 26.5h2m2 0h4m1 0h1m1 0h3m2 0h1m3 0h1m2 0h7m1 0h2M10 27.5h1m2 0h1m2 0h5m1 0h1m3 0h1m3 0h1m1 0h2M2 28.5h7m1 0h1m2 0h7m1 0h3m1 0h2m1 0h1m1 0h1m1 0h1M2 29.5h1m5 0h1m1 0h3m2 0h3m1 0h2m1 0h1m2 0h2m3 0h5M2 30.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h2m1 0h1m2 0h7m3 0h1M2 31.5h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h5m1 0h1m1 0h2m1 0h1m3 0h2M2 32.5h1m1 0h3m1 0h1m3 0h1m4 0h1m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m1 0h3M2 33.5h1m5 0h1m4 0h1m1 0h1m4 0h3m1 0h2m2 0h7M2 34.5h7m1 0h2m4 0h5m1 0h1m2 0h2m2 0h2"/>
                 </svg>
             </div>
-            <p class="text-xs text-saffron-200/85 break-all mb-5 font-medium">https://vikasuikey.github.io/ganesh-chaturthi-quiz/</p>
+            <p id="modalQuizShareUrl" class="text-xs text-saffron-200/85 break-all mb-5 font-medium">https://vikasuikey.github.io/ganesh-chaturthi-quiz/</p>
             <div class="flex gap-3">
                 <button type="button" id="modalCopyQuizUrlBtn" onclick="copyShareUrl('modalCopyQuizUrlBtn')"
                     class="flex-1 py-2.5 px-4 bg-temple-deep hover:bg-temple-border border border-temple-border text-saffron-100 font-medium rounded-xl text-sm transition inline-flex items-center justify-center gap-1.5">
@@ -949,7 +958,10 @@
             document.getElementById('quizScreen').classList.remove('hidden');
 
             startPresencePing();
-            renderCurrentQuestion();
+            const initialTime = typeof data.timeRemaining === 'number'
+                ? Math.max(0, Math.min(QUESTION_TIME_LIMIT, Math.floor(data.timeRemaining)))
+                : QUESTION_TIME_LIMIT;
+            renderCurrentQuestion(initialTime);
         }
 
         function handleSessionEndedByHost(message) {
@@ -1002,7 +1014,49 @@
             fetchInitialLobbyState();
         }
 
-        const QUIZ_SHARE_URL = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
+        let activeShareUrl = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
+
+        function applyLiveQrImage(containerId, elementId, qrSrc, sizeClass, targetUrl) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            const img = document.createElement('img');
+            img.id = elementId;
+            img.src = qrSrc;
+            img.alt = `QR code to open ${targetUrl}`;
+            img.className = `${sizeClass} block rounded-lg`;
+            img.decoding = 'async';
+            img.addEventListener('load', () => {
+                container.replaceChildren(img);
+            });
+        }
+
+        async function syncLiveShareQr() {
+            try {
+                const res = await fetch(apiUrl('/api/share-info'));
+                const contentType = (res.headers.get('content-type') || '').toLowerCase();
+                if (!res.ok || !contentType.includes('application/json')) return;
+                const info = await res.json();
+                if (!info || !info.liveUrl || info.isLocalhost) return;
+                if (!/^https:\/\//i.test(info.liveUrl)) return;
+
+                activeShareUrl = info.liveUrl;
+                const homeLink = document.getElementById('homeQuizShareLink');
+                if (homeLink) {
+                    homeLink.href = info.liveUrl;
+                    homeLink.textContent = info.liveUrl;
+                }
+                const modalLink = document.getElementById('modalQuizShareUrl');
+                if (modalLink) {
+                    modalLink.textContent = info.liveUrl;
+                }
+
+                const liveQrSrc = apiUrl('/api/qr?live=1');
+                applyLiveQrImage('homeQrContainer', 'homeQrCode', liveQrSrc, 'w-44 h-44', info.liveUrl);
+                applyLiveQrImage('modalQrContainer', 'modalQrCode', liveQrSrc, 'w-60 h-60 sm:w-64 sm:h-64', info.liveUrl);
+            } catch (_) {
+                // Keep embedded inline SVG QR code on static hosts or offline environments
+            }
+        }
 
         function openQrZoomModal() {
             document.getElementById('qrZoomModal').classList.remove('hidden');
@@ -1018,7 +1072,7 @@
             let copied = false;
             try {
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    await navigator.clipboard.writeText(QUIZ_SHARE_URL);
+                    await navigator.clipboard.writeText(activeShareUrl);
                     copied = true;
                 }
             } catch (_) {
@@ -1027,7 +1081,7 @@
             if (!copied) {
                 try {
                     const ta = document.createElement('textarea');
-                    ta.value = QUIZ_SHARE_URL;
+                    ta.value = activeShareUrl;
                     ta.setAttribute('readonly', '');
                     ta.style.position = 'fixed';
                     ta.style.opacity = '0';
@@ -1042,10 +1096,13 @@
             if (btn) {
                 const labelEl = btn.querySelector('span');
                 if (labelEl) {
-                    const prev = labelEl.textContent;
+                    if (!btn.dataset.defaultLabel) {
+                        btn.dataset.defaultLabel = labelEl.textContent;
+                    }
+                    clearTimeout(btn._copyResetTimer);
                     labelEl.textContent = copied ? 'Copied!' : 'Copy Failed';
-                    setTimeout(() => {
-                        labelEl.textContent = prev;
+                    btn._copyResetTimer = setTimeout(() => {
+                        labelEl.textContent = btn.dataset.defaultLabel;
                     }, 2000);
                 }
             }
@@ -1085,6 +1142,7 @@
             document.getElementById('hostActiveContestantsTicker').addEventListener('click', handleDelegatedEndSession);
 
             fetchInitialLobbyState();
+            syncLiveShareQr();
             connectRealtimeSocket();
         });
 
@@ -1107,6 +1165,7 @@
 
         async function startParticipantQuiz(e) {
             e.preventDefault();
+            if (isRegistering) return;
             if (latestLobbyState.gameStatus !== 'lobby') {
                 updateWelcomeEnrollmentControls();
                 return;
@@ -1205,7 +1264,23 @@
             }
         }
 
-        function renderCurrentQuestion() {
+        function startQuestionCountdown() {
+            clearInterval(questionTimer);
+            if (timeLeft <= 0) {
+                submitAnswer(null);
+                return;
+            }
+            questionTimer = setInterval(() => {
+                timeLeft--;
+                updateTimerStyles();
+                if (timeLeft <= 0) {
+                    clearInterval(questionTimer);
+                    submitAnswer(null);
+                }
+            }, 1000);
+        }
+
+        function renderCurrentQuestion(initialTimeLeft) {
             if (!currentQuestion) return;
 
             isAnswerLocked = false;
@@ -1240,17 +1315,11 @@
 
             if (window.lucide) lucide.createIcons();
 
-            timeLeft = QUESTION_TIME_LIMIT;
+            timeLeft = typeof initialTimeLeft === 'number'
+                ? Math.max(0, Math.min(QUESTION_TIME_LIMIT, Math.floor(initialTimeLeft)))
+                : QUESTION_TIME_LIMIT;
             updateTimerStyles();
-            clearInterval(questionTimer);
-            questionTimer = setInterval(() => {
-                timeLeft--;
-                updateTimerStyles();
-                if (timeLeft <= 0) {
-                    clearInterval(questionTimer);
-                    submitAnswer(null);
-                }
-            }, 1000);
+            startQuestionCountdown();
         }
 
         async function submitAnswer(selectedIndex) {
@@ -1332,6 +1401,9 @@
                 feedbackBox.className = 'rounded-xl px-4 py-3 mb-4 text-xs leading-relaxed border bg-red-950/70 border-red-700 text-red-200';
                 feedbackBox.textContent = err.message || 'Network error while verifying answer. Please tap your choice again.';
                 feedbackBox.classList.remove('hidden');
+                if (timeLeft > 0) {
+                    startQuestionCountdown();
+                }
             }
         }
 
@@ -1355,8 +1427,16 @@
             const sourcesBox = document.getElementById('verifiedSourcesBox');
             const sourcesList = document.getElementById('verifiedSourcesList');
             sourcesList.innerHTML = '';
-            if (verifiedSources.length > 0) {
-                verifiedSources.forEach(src => {
+            const safeSources = verifiedSources.filter(src => {
+                try {
+                    const u = new URL(String(src && src.uri || ''));
+                    return u.protocol === 'http:' || u.protocol === 'https:';
+                } catch (_) {
+                    return false;
+                }
+            });
+            if (safeSources.length > 0) {
+                safeSources.forEach(src => {
                     const li = document.createElement('li');
                     const a = document.createElement('a');
                     a.href = src.uri;
@@ -1946,41 +2026,93 @@
                 }).join('');
             }
 
-            const podiumEl = document.getElementById('hostPodiumContainer');
-            const podiumStyles = [
-                { border: 'border-amber-400', badge: 'bg-amber-400 text-temple-deep', label: '1st Winner' },
-                { border: 'border-slate-300', badge: 'bg-slate-300 text-temple-deep', label: '2nd Runner-up' },
-                { border: 'border-amber-700', badge: 'bg-amber-700 text-white', label: '3rd Place' }
+            const liveTop3El = document.getElementById('hostLiveTop3Container');
+            const liveTop3StatusEl = document.getElementById('hostLiveTop3Status');
+            const top3Styles = [
+                {
+                    card: 'border-amber-400/90 bg-gradient-to-b from-amber-950/50 to-temple-card/95 shadow-lg shadow-amber-950/30',
+                    badge: 'bg-amber-400 text-temple-deep',
+                    rankText: '#1 Leading',
+                    bar: 'bg-amber-400'
+                },
+                {
+                    card: 'border-slate-300/75 bg-temple-card/95',
+                    badge: 'bg-slate-200 text-temple-deep',
+                    rankText: '#2 Runner-Up',
+                    bar: 'bg-slate-300'
+                },
+                {
+                    card: 'border-amber-700/90 bg-temple-card/95',
+                    badge: 'bg-amber-700 text-amber-50',
+                    rankText: '#3 Third Place',
+                    bar: 'bg-amber-600'
+                }
             ];
 
-            podiumEl.innerHTML = [0, 1, 2].map(i => {
-                const p = top3[i];
-                const st = podiumStyles[i];
-                if (!p) {
+            if (liveTop3StatusEl) {
+                liveTop3StatusEl.textContent = top3.length > 0
+                    ? `Live Standings • Top ${top3.length}`
+                    : 'Waiting for scores';
+            }
+
+            if (liveTop3El) {
+                liveTop3El.innerHTML = [0, 1, 2].map(i => {
+                    const p = top3[i];
+                    const st = top3Styles[i];
+                    if (!p) {
+                        return `
+                            <div class="bg-temple-deep/45 border border-dashed border-temple-border/70 rounded-xl p-3.5 text-center flex flex-col justify-center items-center min-h-[126px] opacity-55">
+                                <span class="w-8 h-8 rounded-full bg-temple-card border border-temple-border flex items-center justify-center text-xs font-cinzel font-bold text-saffron-200/70 mb-1.5">#${i + 1}</span>
+                                <p class="text-xs text-saffron-200/60">Waiting for leader...</p>
+                            </div>
+                        `;
+                    }
+
+                    const prog = getParticipantProgress(p);
+                    let statusTag = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-temple-deep text-marigold border border-temple-border shrink-0">✓ Done</span>`;
+                    if (p.status === 'playing') {
+                        statusTag = `<span class="inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>${prog.activeQuestionLabel}</span>`;
+                    } else if (p.status === 'inactive') {
+                        statusTag = `<span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-950 text-amber-300 border border-amber-700 shrink-0">⚠️ Inactive</span>`;
+                    }
+
+                    const leaderDelta = typeof p.lastPointsEarned === 'number' && p.answeredCount > 0
+                        ? (p.lastPointsEarned > 0
+                            ? `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950 text-emerald-300 border border-emerald-800">+${p.lastPointsEarned}</span>`
+                            : `<span class="px-1.5 py-0.5 rounded-full text-[10px] font-medium bg-temple-deep text-saffron-200/55 border border-temple-border/70">+0</span>`)
+                        : '';
+
                     return `
-                        <div class="bg-temple-card/50 border border-temple-border/50 rounded-2xl p-4 text-center flex flex-col justify-center items-center opacity-40">
-                            <div class="w-10 h-10 rounded-full bg-temple-deep flex items-center justify-center text-xs font-bold mb-2">${i+1}</div>
-                            <p class="text-xs text-saffron-200/50">Waiting for contestant...</p>
+                        <div class="border ${st.card} rounded-xl p-3.5 flex flex-col justify-between gap-2.5 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st.badge} shrink-0">${st.rankText}</span>
+                                ${statusTag}
+                            </div>
+
+                            <div class="min-w-0">
+                                <h4 class="font-bold text-sm text-saffron-50 truncate">${escapeHtml(p.name)}</h4>
+                                <div class="flex items-baseline justify-between gap-2 mt-1">
+                                    <div class="inline-flex items-baseline gap-1">
+                                        <span class="font-cinzel font-bold text-2xl text-marigold tabular-nums leading-none">${p.score}</span>
+                                        <span class="text-[11px] text-saffron-200/70">Pts</span>
+                                    </div>
+                                    ${leaderDelta}
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <div class="w-full bg-temple-deep rounded-full h-1.5 overflow-hidden">
+                                    <div class="${st.bar} h-full transition-all duration-300" style="width: ${prog.percent}%"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-[11px] text-saffron-200/75">
+                                    <span>Acc <strong class="text-saffron-100">${p.accuracy}%</strong> (${p.correctCount}/${p.answeredCount})</span>
+                                    <span class="tabular-nums">${p.timeTaken}s</span>
+                                </div>
+                            </div>
                         </div>
                     `;
-                }
-                return `
-                    <div class="bg-temple-card border ${st.border} rounded-2xl p-4 text-center relative shadow-lg">
-                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 px-2.5 py-0.5 rounded-full text-[10px] font-bold ${st.badge}">
-                            ${st.label}
-                        </div>
-                        <div class="w-12 h-12 mx-auto mt-2 mb-2 rounded-full bg-temple-deep border border-temple-border flex items-center justify-center text-marigold font-cinzel font-bold text-lg">
-                            #${i+1}
-                        </div>
-                        <h4 class="font-bold text-sm text-saffron-50 truncate">${escapeHtml(p.name)}</h4>
-                        <p class="text-marigold font-bold text-base mt-1">${p.score} <span class="text-xs font-normal text-saffron-200/70">Pts</span></p>
-                        <div class="mt-2 pt-2 border-t border-temple-border/50 flex justify-around text-[11px] text-saffron-200/70">
-                            <span>Acc: <strong>${p.accuracy}%</strong></span>
-                            <span>Time: <strong>${p.timeTaken}s</strong></span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                }).join('');
+            }
 
             const tbody = document.getElementById('hostLeaderboardTableBody');
             if (filtered.length === 0) {

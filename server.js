@@ -16,21 +16,82 @@ const {
 const indexPath = path.join(__dirname, 'index.html');
 const quizLogicPath = path.join(__dirname, 'quiz-logic.js');
 const QUIZ_SHARE_URL = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
-let cachedShareQrSvg = null;
+const SAFE_HOST_PATTERN = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/;
+const qrSvgCache = new Map();
+
+async function getQrSvgForUrl(targetUrl) {
+  const url = String(targetUrl || QUIZ_SHARE_URL);
+  if (qrSvgCache.has(url)) {
+    return qrSvgCache.get(url);
+  }
+  const svg = await QRCode.toString(url, {
+    type: 'svg',
+    errorCorrectionLevel: 'M',
+    margin: 2,
+    color: {
+      dark: '#250807',
+      light: '#ffffff'
+    }
+  });
+  if (qrSvgCache.size >= 16) {
+    const oldestKey = qrSvgCache.keys().next().value;
+    qrSvgCache.delete(oldestKey);
+  }
+  qrSvgCache.set(url, svg);
+  return svg;
+}
 
 async function getShareQrSvg() {
-  if (!cachedShareQrSvg) {
-    cachedShareQrSvg = await QRCode.toString(QUIZ_SHARE_URL, {
-      type: 'svg',
-      errorCorrectionLevel: 'M',
-      margin: 2,
-      color: {
-        dark: '#250807',
-        light: '#ffffff'
+  return getQrSvgForUrl(QUIZ_SHARE_URL);
+}
+
+function isLocalHostname(hostname) {
+  const host = String(hostname || '').toLowerCase();
+  return (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '0.0.0.0' ||
+    host === '::1' ||
+    host === '[::1]' ||
+    host.endsWith('.local')
+  );
+}
+
+function resolveServerPublicUrl(req, getPublicQuizUrl) {
+  const configuredUrl = typeof getPublicQuizUrl === 'function'
+    ? String(getPublicQuizUrl() || '').trim()
+    : String(process.env.PUBLIC_QUIZ_URL || '').trim();
+  if (configuredUrl) {
+    try {
+      const parsed = new URL(configuredUrl);
+      if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+        const cleanPath = parsed.pathname.endsWith('/') ? parsed.pathname : `${parsed.pathname}/`;
+        return {
+          liveUrl: `${parsed.origin}${cleanPath}`,
+          isLocalhost: isLocalHostname(parsed.hostname)
+        };
       }
-    });
+    } catch (_) {
+      // Fall through to sanitized request host inspection
+    }
   }
-  return cachedShareQrSvg;
+
+  const rawHostHeader = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim();
+  if (!rawHostHeader || !SAFE_HOST_PATTERN.test(rawHostHeader)) {
+    return { liveUrl: null, isLocalhost: true };
+  }
+
+  const rawProto = String(req.headers['x-forwarded-proto'] || req.protocol || 'http').split(',')[0].trim().toLowerCase();
+  const proto = rawProto === 'https' ? 'https' : 'http';
+  try {
+    const parsed = new URL(`${proto}://${rawHostHeader}/`);
+    return {
+      liveUrl: parsed.href,
+      isLocalhost: isLocalHostname(parsed.hostname)
+    };
+  } catch (_) {
+    return { liveUrl: null, isLocalhost: true };
+  }
 }
 
 function hashPin(pin, saltHex) {
@@ -98,6 +159,9 @@ function createApp(options = {}) {
   const hostTokens = new Set();
   const recentQuestionStems = [];
   const recentScoreEvents = [];
+  const hostLoginFailuresByIp = new Map();
+  const maxHostLoginFailures = Number(options.maxLoginAttempts) > 0 ? Number(options.maxLoginAttempts) : 10;
+  const hostLoginWindowMs = 5 * 60 * 1000;
   let resetTs = 0;
   let claimedHostPinHash = null;
 
@@ -332,6 +396,7 @@ function createApp(options = {}) {
     }
 
     if (session.status === 'playing') {
+      const now = nowFn();
       sendWs(ws, 'participant:sync', {
         status: 'playing',
         gameStatus,
@@ -339,6 +404,7 @@ function createApp(options = {}) {
         totalQuestions: session.questions.length,
         score: session.score,
         timeLimit: QUESTION_TIME_LIMIT,
+        timeRemaining: calculateServerTimeLeft(session.questionIssuedAt || session.startedAt, now, QUESTION_TIME_LIMIT),
         question: buildClientQuestion(session.questions[session.currentQuestionIndex]),
         sources: session.sources
       });
@@ -422,10 +488,12 @@ function createApp(options = {}) {
       ws.participantId = null;
       if (!pid) return;
       const session = sessionsById.get(pid);
-      if (!session || session.status !== 'playing') return;
+      if (!session || (session.status !== 'playing' && session.status !== 'waiting')) return;
       if (!hasOtherActiveSocketForParticipant(pid, ws)) {
         session.connected = false;
-        broadcastHostLeaderboard();
+        if (session.status === 'playing') {
+          broadcastHostLeaderboard();
+        }
       }
     }
 
@@ -623,6 +691,7 @@ function createApp(options = {}) {
         accuracy: 0,
         timeTaken: 0,
         status: 'waiting',
+        connected: true,
         roundNumber,
         endedReason: null,
         registeredAt: now,
@@ -803,6 +872,7 @@ function createApp(options = {}) {
         totalQuestions: session.questions.length,
         score: session.score,
         timeLimit: QUESTION_TIME_LIMIT,
+        timeRemaining: calculateServerTimeLeft(session.questionIssuedAt || session.startedAt, now, QUESTION_TIME_LIMIT),
         question: includeQuestion ? buildClientQuestion(session.questions[session.currentQuestionIndex]) : undefined,
         sources: includeQuestion ? session.sources : undefined
       });
@@ -844,11 +914,25 @@ function createApp(options = {}) {
     if (!isHostPinConfigured()) {
       return res.status(409).json({ error: 'Host PIN has not been set up yet.' });
     }
+
+    const clientIp = String(req.ip || req.socket?.remoteAddress || 'unknown');
+    const now = nowFn();
+    const record = hostLoginFailuresByIp.get(clientIp);
+    if (record && now - record.windowStart < hostLoginWindowMs && record.count >= maxHostLoginFailures) {
+      return res.status(429).json({ error: 'Too many failed PIN attempts. Please wait a few minutes before trying again.' });
+    }
+
     const pin = typeof req.body?.pin === 'string' ? req.body.pin.trim() : '';
     if (!pin || !verifyHostPinValue(pin)) {
+      if (!record || now - record.windowStart >= hostLoginWindowMs) {
+        hostLoginFailuresByIp.set(clientIp, { count: 1, windowStart: now });
+      } else {
+        record.count += 1;
+      }
       return res.status(401).json({ error: 'Incorrect Host Security PIN.' });
     }
 
+    hostLoginFailuresByIp.delete(clientIp);
     const hostToken = crypto.randomBytes(32).toString('hex');
     hostTokens.add(hostToken);
 
@@ -1035,11 +1119,32 @@ function createApp(options = {}) {
     });
   });
 
-  app.get('/api/qr', async (_req, res) => {
+  const getPublicQuizUrl = options.getPublicQuizUrl || (() => (process.env.PUBLIC_QUIZ_URL || '').trim());
+
+  app.get('/api/share-info', (req, res) => {
+    const { liveUrl, isLocalhost } = resolveServerPublicUrl(req, getPublicQuizUrl);
+    return res.status(200).json({
+      liveUrl,
+      defaultUrl: QUIZ_SHARE_URL,
+      isLocalhost,
+      qrEndpoint: '/api/qr?live=1'
+    });
+  });
+
+  app.get('/api/qr', async (req, res) => {
     try {
-      const svg = await getShareQrSvg();
+      const useLiveUrl = req.query.live === '1';
+      const resolved = useLiveUrl ? resolveServerPublicUrl(req, getPublicQuizUrl) : null;
+      const targetUrl = (resolved && resolved.liveUrl) ? resolved.liveUrl : QUIZ_SHARE_URL;
+      const svg = await getQrSvgForUrl(targetUrl);
       res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');
-      res.setHeader('Cache-Control', 'public, max-age=86400');
+      res.setHeader('X-QR-Target-Url', targetUrl);
+      if (useLiveUrl) {
+        res.setHeader('Cache-Control', 'public, max-age=3600');
+        res.setHeader('Vary', 'Host, X-Forwarded-Proto, X-Forwarded-Host');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
+      }
       return res.status(200).send(svg);
     } catch (err) {
       return res.status(500).json({ error: 'Failed to generate QR code.' });

@@ -724,4 +724,157 @@ test('GET /api/qr serves valid SVG QR code for the quiz share URL and host admin
   }
 });
 
+test('UAT edge cases: reconnect restores exact timeRemaining, lobby disconnects flag inactive on start, and host login rate limits brute force', async () => {
+  let fakeNow = 900000;
+  const { generator } = makeFakeGenerator();
+  const srv = await startTestServer({
+    questionGenerator: generator,
+    getEnvHostPin: () => '998877',
+    quizLength: 2,
+    maxLoginAttempts: 3,
+    now: () => fakeNow
+  });
+
+  try {
+    // 1. Host login rate limiting: 3 failed attempts -> 4th attempt returns 429
+    for (let i = 0; i < 3; i++) {
+      const bad = await fetch(`${srv.baseUrl}/api/host/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin: '000000' })
+      });
+      assert.equal(bad.status, 401);
+    }
+    const locked = await fetch(`${srv.baseUrl}/api/host/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin: '998877' })
+    });
+    assert.equal(locked.status, 429);
+
+    // Advance clock past 5-minute window -> valid login succeeds
+    fakeNow += 5 * 60 * 1000 + 1000;
+    const goodLogin = await fetch(`${srv.baseUrl}/api/host/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pin: '998877' })
+    });
+    assert.equal(goodLogin.status, 200);
+    const { hostToken } = await goodLogin.json();
+
+    // 2. Register 2 devotees: P1 stays connected, P2 disconnects while waiting in lobby
+    const p1 = await (await fetch(`${srv.baseUrl}/api/quiz/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Connected Devotee' })
+    })).json();
+    const p2 = await (await fetch(`${srv.baseUrl}/api/quiz/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Dropped Lobby Devotee' })
+    })).json();
+
+    const p1Ws = await srv.connectWs();
+    p1Ws.send({ type: 'auth:participant', token: p1.sessionToken });
+    await p1Ws.waitFor((m) => m.type === 'participant:sync' && m.payload.status === 'waiting');
+
+    const p2Ws = await srv.connectWs();
+    p2Ws.send({ type: 'auth:participant', token: p2.sessionToken });
+    await p2Ws.waitFor((m) => m.type === 'participant:sync' && m.payload.status === 'waiting');
+    p2Ws.close();
+    await new Promise((r) => setTimeout(r, 40));
+
+    // Start game -> P1 is playing, P2 (dropped in lobby) is immediately flagged inactive
+    const startRes = await fetch(`${srv.baseUrl}/api/host/start-game`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${hostToken}`
+      },
+      body: JSON.stringify({ filter: 'all', search: '' })
+    });
+    const startBody = await startRes.json();
+    const p1Row = startBody.leaderboard.participants.find((p) => p.id === p1.participantId);
+    const p2Row = startBody.leaderboard.participants.find((p) => p.id === p2.participantId);
+    assert.equal(p1Row.status, 'playing');
+    assert.equal(p2Row.status, 'inactive');
+
+    // 3. Advance 12s -> P2 reconnects mid-question and receives exact server timeRemaining === 8
+    fakeNow += 12000;
+    const p2WsReconnect = await srv.connectWs();
+    p2WsReconnect.send({ type: 'auth:participant', token: p2.sessionToken });
+    const syncMsg = await p2WsReconnect.waitFor((m) => m.type === 'participant:sync' && m.payload.status === 'playing');
+    assert.equal(syncMsg.payload.timeRemaining, 8);
+  } finally {
+    await srv.close();
+  }
+});
+
+test('dynamic live-URL share info, /api/qr?live=1 sanitization, and Live Score Monitor Top 3 Leading markup', async () => {
+  const { generator } = makeFakeGenerator();
+  const srv = await startTestServer({
+    questionGenerator: generator,
+    getEnvHostPin: () => '454545',
+    quizLength: 2
+  });
+
+  try {
+    // Localhost default reports isLocalhost = true
+    const localInfo = await (await fetch(`${srv.baseUrl}/api/share-info`)).json();
+    assert.equal(localInfo.isLocalhost, true);
+    assert.equal(localInfo.defaultUrl, 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/');
+
+    // Public forwarded HTTPS host reports liveUrl & isLocalhost = false
+    const pubInfo = await (await fetch(`${srv.baseUrl}/api/share-info`, {
+      headers: {
+        'X-Forwarded-Proto': 'https',
+        'X-Forwarded-Host': 'quiz-live.example.com'
+      }
+    })).json();
+    assert.equal(pubInfo.isLocalhost, false);
+    assert.equal(pubInfo.liveUrl, 'https://quiz-live.example.com/');
+
+    // /api/qr?live=1 generates SVG targeting the public live URL
+    const liveQrRes = await fetch(`${srv.baseUrl}/api/qr?live=1`, {
+      headers: {
+        'X-Forwarded-Proto': 'https',
+        'X-Forwarded-Host': 'quiz-live.example.com'
+      }
+    });
+    assert.equal(liveQrRes.status, 200);
+    assert.match(liveQrRes.headers.get('content-type') || '', /image\/svg\+xml/);
+    assert.equal(liveQrRes.headers.get('x-qr-target-url'), 'https://quiz-live.example.com/');
+    const liveQrSvg = await liveQrRes.text();
+    assert.match(liveQrSvg, /<svg[\s>]/);
+
+    // Malicious forwarded host header is rejected and falls back cleanly to default share URL
+    const badHostInfo = await (await fetch(`${srv.baseUrl}/api/share-info`, {
+      headers: {
+        'X-Forwarded-Proto': 'https',
+        'X-Forwarded-Host': 'evil.com/phish?x=1'
+      }
+    })).json();
+    assert.equal(badHostInfo.liveUrl, null);
+    assert.equal(badHostInfo.isLocalhost, true);
+
+    const badHostQr = await fetch(`${srv.baseUrl}/api/qr?live=1`, {
+      headers: {
+        'X-Forwarded-Proto': 'https',
+        'X-Forwarded-Host': 'evil.com/phish?x=1'
+      }
+    });
+    assert.equal(badHostQr.status, 200);
+    assert.equal(badHostQr.headers.get('x-qr-target-url'), 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/');
+
+    // Verify Top 3 Leading panel lives inside Live Score Monitor and duplicate hostPodiumContainer is removed
+    const html = await (await fetch(`${srv.baseUrl}/`)).text();
+    assert.match(html, /id="hostLiveScorePanel"[\s\S]*id="hostLiveTop3Container"/);
+    assert.doesNotMatch(html, /id="hostPodiumContainer"/);
+  } finally {
+    await srv.close();
+  }
+});
+
+
+
 
