@@ -138,10 +138,9 @@ function createApp(options = {}) {
 
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.json({ limit: '16kb' }));
 
   const allowedOrigins = new Set(['https://vikasuikey.github.io']);
-  app.use('/api', (req, res, next) => {
+  const applyCorsHeaders = (req, res, next) => {
     const origin = req.headers.origin;
     if (origin && allowedOrigins.has(origin)) {
       res.setHeader('Access-Control-Allow-Origin', origin);
@@ -153,7 +152,11 @@ function createApp(options = {}) {
       return res.sendStatus(204);
     }
     return next();
-  });
+  };
+
+  app.use('/api', applyCorsHeaders);
+  app.use('/health', applyCorsHeaders);
+  app.use(express.json({ limit: '16kb' }));
 
   const sessionsById = new Map();
   const sessionIdByToken = new Map();
@@ -1159,6 +1162,14 @@ function createApp(options = {}) {
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
+  app.use('/api', (err, _req, res, _next) => {
+    const status = Number(err?.status || err?.statusCode) || 500;
+    const message = status === 400
+      ? 'Invalid JSON request payload.'
+      : (err?.message || 'Internal quiz server error. Please try again.');
+    return res.status(status).json({ error: message });
   });
 
   app.get(['/', '/index.html'], (_req, res) => {

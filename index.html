@@ -665,10 +665,17 @@
         }
 
         async function parseApiJson(res) {
-            const contentType = (res.headers.get('content-type') || '').toLowerCase();
-            if (!contentType.includes('application/json')) {
-                if (res.status === 502 || res.status === 503 || res.status === 504) {
-                    throw new Error('Live quiz server is waking up. Please wait a few seconds and try again.');
+            const rawText = await res.text();
+            try {
+                return JSON.parse(rawText);
+            } catch (_) {
+                if (res.status === 502 || res.status === 503 || res.status === 504 || res.status === 520 || res.status === 521 || res.status === 522) {
+                    const wakeErr = new Error(`Live quiz server is waking up (HTTP ${res.status}). Please wait a few seconds and try again.`);
+                    wakeErr.isWakeup = true;
+                    throw wakeErr;
+                }
+                if (res.status === 524) {
+                    throw new Error('Server took too long to prepare questions (HTTP 524). Please click Register again.');
                 }
                 if (res.status === 404 || res.status === 405) {
                     if (!API_BASE) {
@@ -677,9 +684,38 @@
                     }
                     throw new Error('Live quiz backend on Render is not live yet. Check your Render Web Service URL in config.js.');
                 }
-                throw new Error('Unexpected response from quiz server. Please try again.');
+                if (res.status === 200 && /<html|<!doctype/i.test(rawText)) {
+                    const splashErr = new Error('Live quiz server is starting up. Please wait 15 seconds and try again.');
+                    splashErr.isWakeup = true;
+                    throw splashErr;
+                }
+                throw new Error(`Unexpected response from quiz server (HTTP ${res.status}). Please try again.`);
             }
-            return res.json();
+        }
+
+        async function fetchJsonWithWakeupRetry(url, fetchOptions, maxRetries = 1) {
+            let lastErr = null;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const res = await fetch(url, fetchOptions);
+                    const data = await parseApiJson(res);
+                    return { res, data };
+                } catch (err) {
+                    lastErr = err;
+                    const isTransientNetwork = err instanceof TypeError || /failed to fetch|networkerror|load failed/i.test(String(err?.message || ''));
+                    if (attempt < maxRetries && (err?.isWakeup || (API_BASE && isTransientNetwork))) {
+                        await new Promise((r) => setTimeout(r, 4000));
+                        continue;
+                    }
+                    throw err;
+                }
+            }
+            throw lastErr;
+        }
+
+        function pingBackendHealth() {
+            if (!API_BASE || backendUnavailableOnStaticHost) return;
+            fetch(apiUrl('/health'), { cache: 'no-store' }).catch(() => {});
         }
 
         function formatApiError(err, fallbackMessage) {
@@ -1137,6 +1173,10 @@
             document.getElementById('hostWaitingRosterList').addEventListener('click', handleDelegatedEndSession);
             document.getElementById('hostActiveContestantsTicker').addEventListener('click', handleDelegatedEndSession);
 
+            pingBackendHealth();
+            if (API_BASE) {
+                setInterval(pingBackendHealth, 4 * 60 * 1000);
+            }
             fetchInitialLobbyState();
             connectRealtimeSocket();
         });
@@ -1185,12 +1225,11 @@
             submitBtn.innerHTML = '<span>Fact-Checking &amp; Preparing 30 Unique Questions...</span>';
 
             try {
-                const res = await fetch(apiUrl('/api/quiz/register'), {
+                const { res, data } = await fetchJsonWithWakeupRetry(apiUrl('/api/quiz/register'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ name: nameInput })
-                });
-                const data = await parseApiJson(res);
+                }, 1);
 
                 if (!res.ok) {
                     if (data.gameStatus) {
@@ -1539,12 +1578,11 @@
 
             const endpoint = apiUrl(hostAuthMode === 'setup' ? '/api/host/setup' : '/api/host/login');
             try {
-                const res = await fetch(endpoint, {
+                const { res, data } = await fetchJsonWithWakeupRetry(endpoint, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ pin })
-                });
-                const data = await parseApiJson(res);
+                }, 1);
                 if (!res.ok) {
                     errEl.textContent = data.error || 'Incorrect Security PIN.';
                     errEl.classList.remove('hidden');

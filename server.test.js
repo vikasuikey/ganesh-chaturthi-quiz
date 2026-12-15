@@ -880,6 +880,28 @@ test('dynamic live-URL share info, /api/qr?live=1 sanitization, and Live Score M
     assert.match(configRes.headers.get('content-type') || '', /javascript/);
     const configBody = await configRes.text();
     assert.match(configBody, /API_BASE_URL:\s*'https:\/\/ganesh-chaturthi-live-quiz\.onrender\.com'/);
+
+    // /health sends CORS headers for GitHub Pages wake-up ping
+    const healthCors = await fetch(`${srv.baseUrl}/health`, {
+      headers: { Origin: 'https://vikasuikey.github.io' }
+    });
+    assert.equal(healthCors.status, 200);
+    assert.equal(healthCors.headers.get('access-control-allow-origin'), 'https://vikasuikey.github.io');
+
+    // Malformed JSON payload on /api returns JSON 400 (never HTML) with CORS header
+    const badJsonRes = await fetch(`${srv.baseUrl}/api/quiz/register`, {
+      method: 'POST',
+      headers: {
+        Origin: 'https://vikasuikey.github.io',
+        'Content-Type': 'application/json'
+      },
+      body: '{invalid-json'
+    });
+    assert.equal(badJsonRes.status, 400);
+    assert.match(badJsonRes.headers.get('content-type') || '', /application\/json/);
+    assert.equal(badJsonRes.headers.get('access-control-allow-origin'), 'https://vikasuikey.github.io');
+    const badJsonBody = await badJsonRes.json();
+    assert.match(badJsonBody.error, /Invalid JSON/i);
   } finally {
     await srv.close();
   }

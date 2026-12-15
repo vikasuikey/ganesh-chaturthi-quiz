@@ -76,8 +76,10 @@ function getAiClient() {
   });
 }
 
-function buildPrompt({ count, avoidStems, sessionNonce }) {
-  const shuffledThemes = TOPIC_THEMES.slice().sort(() => Math.random() - 0.5);
+function buildPrompt({ count, avoidStems, sessionNonce, themes }) {
+  const activeThemes = Array.isArray(themes) && themes.length > 0
+    ? themes
+    : TOPIC_THEMES.slice().sort(() => Math.random() - 0.5);
   const avoidList = Array.isArray(avoidStems) ? avoidStems.slice(-50) : [];
   const avoidSection = avoidList.length > 0
     ? `\nDO NOT repeat or closely paraphrase any of these already-used questions from other participants:\n- ${avoidList.join('\n- ')}\n`
@@ -86,7 +88,7 @@ function buildPrompt({ count, avoidStems, sessionNonce }) {
   return [
     `Generate exactly ${count} unique, fresh, web-fact-checked multiple-choice quiz questions about Lord Ganesha and the festival of Ganesh Chaturthi for participant session ${sessionNonce}.`,
     `Use Google Search to fact-check specific temple locations, historical dates, scripture names, Sanskrit meanings, and Puranic legends so every single question and answer is 100% factually accurate.`,
-    `Distribute questions evenly across these themes: ${shuffledThemes.join('; ')}.`,
+    `Focus on these specific themes: ${activeThemes.join('; ')}.`,
     `Strict rules:`,
     `1. Every question must have exactly 4 distinct options and exactly ONE undeniably correct answer.`,
     `2. NEVER include the answer or a parenthetical hint inside the question text.`,
@@ -115,34 +117,34 @@ async function callGeminiWithRetry(ai, prompt) {
 
   let lastError = null;
   for (let cfgIdx = 0; cfgIdx < configs.length; cfgIdx++) {
-    for (let attempt = 0; attempt < 2; attempt++) {
-      try {
-        const response = await ai.models.generateContent({
-          model: MODEL_NAME,
-          contents: prompt,
-          config: configs[cfgIdx]
-        });
+    try {
+      const response = await ai.models.generateContent({
+        model: MODEL_NAME,
+        contents: prompt,
+        config: configs[cfgIdx]
+      });
 
-        const parsed = extractJsonFromModelText(response.text);
-        const sources = sanitizeGroundingSources(
-          response.candidates?.[0]?.groundingMetadata?.groundingChunks
-        );
-        return { parsed, sources };
-      } catch (err) {
-        lastError = err;
-        const msg = String(err?.message || '');
-        const status = Number(err?.status || err?.statusCode || 0);
-        if (status === 400 && cfgIdx === 0 && /responseMimeType|responseSchema|json/i.test(msg)) {
-          break;
-        }
-        if (status === 401 || status === 403 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(msg)) {
-          const authErr = new Error('Unable to verify Gemini API key. Please check your key in Settings > Secrets.');
-          authErr.statusCode = 502;
-          throw authErr;
-        }
-        if (attempt === 0) {
-          await new Promise(r => setTimeout(r, 500));
-        }
+      const parsed = extractJsonFromModelText(response.text);
+      const sources = sanitizeGroundingSources(
+        response.candidates?.[0]?.groundingMetadata?.groundingChunks
+      );
+      return { parsed, sources };
+    } catch (err) {
+      lastError = err;
+      const msg = String(err?.message || '');
+      const status = Number(err?.status || err?.statusCode || 0);
+      if (status === 401 || status === 403 || /API_KEY_INVALID|PERMISSION_DENIED/i.test(msg)) {
+        const authErr = new Error('Unable to verify Gemini API key. Please check GEMINI_API_KEY in your server environment settings.');
+        authErr.statusCode = 502;
+        throw authErr;
+      }
+      if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg)) {
+        const quotaErr = new Error('Gemini API rate limit reached. Please wait a few seconds and try again.');
+        quotaErr.statusCode = 429;
+        throw quotaErr;
+      }
+      if (cfgIdx === 0) {
+        await new Promise(r => setTimeout(r, 300));
       }
     }
   }
@@ -167,16 +169,69 @@ export async function generateFactCheckedQuestions({
   const seenSourceUris = new Set();
   const dynamicAvoid = Array.isArray(avoidStems) ? avoidStems.slice() : [];
 
-  for (let round = 0; round < 2 && collected.length < targetCount; round++) {
-    const remaining = targetCount - collected.length;
-    const requestCount = round === 0 ? remaining + 3 : remaining + 2;
+  const shuffledThemes = TOPIC_THEMES.slice().sort(() => Math.random() - 0.5);
+  const batchCount = targetCount >= 18 ? 3 : 1;
+  const basePerBatch = Math.ceil(targetCount / batchCount);
+
+  // Run disjoint theme batches in parallel so 30 fact-checked questions complete well within HTTP proxy timeouts
+  const batchPromises = [];
+  for (let b = 0; b < batchCount; b++) {
+    const startTheme = Math.floor((b * shuffledThemes.length) / batchCount);
+    const endTheme = Math.floor(((b + 1) * shuffledThemes.length) / batchCount);
+    const batchThemes = shuffledThemes.slice(startTheme, Math.max(startTheme + 1, endTheme));
+    const requestCount = basePerBatch + 1;
     const sessionNonce = crypto.randomBytes(6).toString('hex');
     const prompt = buildPrompt({
       count: requestCount,
       avoidStems: dynamicAvoid,
-      sessionNonce
+      sessionNonce,
+      themes: batchThemes
+    });
+    batchPromises.push(callGeminiWithRetry(ai, prompt));
+  }
+
+  const batchResults = await Promise.allSettled(batchPromises);
+  let firstRejectedError = null;
+
+  for (const result of batchResults) {
+    if (result.status !== 'fulfilled') {
+      if (!firstRejectedError) firstRejectedError = result.reason;
+      continue;
+    }
+    const { parsed, sources } = result.value;
+    const validated = normalizeAndValidateQuestions(parsed, {
+      avoidStems: dynamicAvoid
     });
 
+    for (const q of validated) {
+      if (collected.length >= targetCount) break;
+      collected.push(q);
+      dynamicAvoid.push(q.q);
+    }
+
+    for (const src of sources) {
+      if (!seenSourceUris.has(src.uri)) {
+        seenSourceUris.add(src.uri);
+        allSources.push(src);
+      }
+    }
+  }
+
+  // If all parallel batches failed, propagate the real upstream error immediately
+  if (collected.length === 0 && firstRejectedError) {
+    throw firstRejectedError;
+  }
+
+  // One fast top-up call if deduplication or a single batch left us short of targetCount
+  if (collected.length < targetCount) {
+    const remaining = targetCount - collected.length;
+    const sessionNonce = crypto.randomBytes(6).toString('hex');
+    const prompt = buildPrompt({
+      count: remaining + 2,
+      avoidStems: dynamicAvoid,
+      sessionNonce,
+      themes: shuffledThemes
+    });
     const { parsed, sources } = await callGeminiWithRetry(ai, prompt);
     const validated = normalizeAndValidateQuestions(parsed, {
       avoidStems: dynamicAvoid
