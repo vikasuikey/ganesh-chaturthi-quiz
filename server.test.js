@@ -642,7 +642,7 @@ test('GET /api/qr serves valid SVG QR code for the quiz share URL and host admin
     assert.equal(qrRes.status, 200);
     assert.match(qrRes.headers.get('content-type') || '', /image\/svg\+xml/i);
     const qrSvg = await qrRes.text();
-    const expectedSvg = await QRCode.toString('https://vikasuikey.github.io/ganesh-chaturthi-quiz/', {
+    const expectedSvg = await QRCode.toString('https://ganesh-chaturthi-live-quiz.onrender.com/', {
       type: 'svg',
       errorCorrectionLevel: 'M',
       margin: 2,
@@ -822,7 +822,7 @@ test('dynamic live-URL share info, /api/qr?live=1 sanitization, and Live Score M
     // Localhost default reports isLocalhost = true
     const localInfo = await (await fetch(`${srv.baseUrl}/api/share-info`)).json();
     assert.equal(localInfo.isLocalhost, true);
-    assert.equal(localInfo.defaultUrl, 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/');
+    assert.equal(localInfo.defaultUrl, 'https://ganesh-chaturthi-live-quiz.onrender.com/');
 
     // Public forwarded HTTPS host reports liveUrl & isLocalhost = false
     const pubInfo = await (await fetch(`${srv.baseUrl}/api/share-info`, {
@@ -864,16 +864,17 @@ test('dynamic live-URL share info, /api/qr?live=1 sanitization, and Live Score M
       }
     });
     assert.equal(badHostQr.status, 200);
-    assert.equal(badHostQr.headers.get('x-qr-target-url'), 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/');
+    assert.equal(badHostQr.headers.get('x-qr-target-url'), 'https://ganesh-chaturthi-live-quiz.onrender.com/');
 
     // Verify Top 3 Leading panel lives inside Live Score Monitor, duplicate hostPodiumContainer is removed,
-    // and GitHub Pages automatically loads ./config.js while keeping QR locked to https://vikasuikey.github.io/ganesh-chaturthi-quiz/
+    // and QR + share links point to https://ganesh-chaturthi-live-quiz.onrender.com/
     const html = await (await fetch(`${srv.baseUrl}/`)).text();
     assert.match(html, /id="hostLiveScorePanel"[\s\S]*id="hostLiveTop3Container"/);
     assert.doesNotMatch(html, /id="hostPodiumContainer"/);
     assert.match(html, /<script src="\.\/config\.js"><\/script>/);
     assert.match(html, /window\.QUIZ_CONFIG/);
     assert.doesNotMatch(html, /syncLiveShareQr/);
+    assert.match(html, /https:\/\/ganesh-chaturthi-live-quiz\.onrender\.com\//);
 
     const configRes = await fetch(`${srv.baseUrl}/config.js`);
     assert.equal(configRes.status, 200);

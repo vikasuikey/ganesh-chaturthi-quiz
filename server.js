@@ -16,7 +16,7 @@ const {
 const indexPath = path.join(__dirname, 'index.html');
 const quizLogicPath = path.join(__dirname, 'quiz-logic.js');
 const configPath = path.join(__dirname, 'config.js');
-const QUIZ_SHARE_URL = 'https://vikasuikey.github.io/ganesh-chaturthi-quiz/';
+const QUIZ_SHARE_URL = 'https://ganesh-chaturthi-live-quiz.onrender.com/';
 const SAFE_HOST_PATTERN = /^[a-zA-Z0-9.-]+(?::\d{1,5})?$/;
 const qrSvgCache = new Map();
 
